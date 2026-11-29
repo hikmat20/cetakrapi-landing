@@ -84,7 +84,8 @@
     '<footer class="cart-foot">' +
       '<div class="cart-total"><span>Estimasi total</span><strong id="cartTotal">Rp 0</strong></div>' +
       '<p class="cart-note">Harga akhir dikonfirmasi admin setelah bahan, jumlah, dan ongkir dicek.</p>' +
-      '<a class="btn btn-accent btn-block" id="cartWa" href="#">Kirim daftar via WhatsApp</a>' +
+      '<a class="btn btn-accent btn-block" id="cartCheckout" href="checkout.html">Lanjut ke checkout</a>' +
+      '<a class="cart-wa" id="cartWa" href="#">atau kirim daftar via WhatsApp</a>' +
       '<button class="cart-clear" id="cartClear" type="button">Kosongkan keranjang</button>' +
     '</footer>';
 
@@ -99,6 +100,7 @@
   const body = panel.querySelector('#cartBody');
   const totalEl = panel.querySelector('#cartTotal');
   const waEl = panel.querySelector('#cartWa');
+  const checkoutEl = panel.querySelector('#cartCheckout');
   const clearEl = panel.querySelector('#cartClear');
   const closeEl = panel.querySelector('#cartClose');
 
@@ -182,6 +184,14 @@
       waEl.href = '#';
       waEl.setAttribute('aria-disabled', 'true');
       waEl.setAttribute('tabindex', '-1');
+    }
+
+    if (items.length) {
+      checkoutEl.removeAttribute('aria-disabled');
+      checkoutEl.removeAttribute('tabindex');
+    } else {
+      checkoutEl.setAttribute('aria-disabled', 'true');
+      checkoutEl.setAttribute('tabindex', '-1');
     }
 
     clearEl.hidden = items.length === 0;

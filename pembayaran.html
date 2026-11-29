@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var r = document.documentElement;
+      if (localStorage.getItem('cetakrapi-theme') === 'dark') r.setAttribute('data-theme', 'dark');
+      var pal = localStorage.getItem('cetakrapi-palette');
+      if (pal && pal !== 'warm') r.setAttribute('data-palette', pal);
+      var font = localStorage.getItem('cetakrapi-font');
+      if (font && font !== 'jakarta') r.setAttribute('data-font', font);
+    } catch (e) {}
+  })();
+</script>
+<title>Pembayaran Pesanan — CetakRapi</title>
+<meta name="description" content="Selesaikan pembayaran pesanan cetak: transfer bank BCA, QRIS, e-wallet, atau bayar di toko. Lihat rincian pesanan dan status pembayaran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400..800&family=Lora:wght@400;600&family=Montserrat:wght@400..800&family=Merriweather:wght@400;700&family=DM+Sans:wght@400..800&family=DM+Serif+Display&family=Manrope:wght@400..800&family=Fraunces:wght@400..700&family=Outfit:wght@400..800&family=Bitter:wght@400;600&family=Space+Grotesk:wght@400..700&family=Rubik:wght@400..800&family=Roboto+Slab:wght@400;600&family=Sora:wght@400..800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pesanan.css">
+</head>
+<body data-pesanan="pembayaran">
+
+<a class="skip" href="#bayarIsi">Lompat ke konten</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="CetakRapi, ke halaman utama">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="dot dot-a"></span>
+        <span class="dot dot-b"></span>
+        <span class="dot dot-c"></span>
+      </span>
+      <span class="brand-name">CetakRapi</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="layanan.html">Layanan</a>
+      <a href="produk.html">Produk</a>
+      <a href="kategori.html">Kategori</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="kontak.html">Kontak</a>
+      <a href="lacak.html">Lacak</a>
+      <a class="btn btn-ink nav-cta" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20tanya%20soal%20cetak." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="palette-picker">
+        <button class="palette-btn font-btn" id="fontBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="fontMenu" aria-label="Ganti jenis font" title="Ganti jenis font">
+          <span aria-hidden="true">Aa</span>
+        </button>
+        <div class="palette-menu font-menu" id="fontMenu" role="menu" aria-label="Pilih jenis font" hidden>
+          <p class="palette-menu-label">Jenis font</p>
+          <button type="button" role="menuitemradio" aria-checked="true" data-font-option="jakarta">
+            <span class="font-sample" style="font-family:'Plus Jakarta Sans',sans-serif" aria-hidden="true">Aa</span>
+            <span>Jakarta + Instrument<small>Default</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="poppins">
+            <span class="font-sample" style="font-family:'Poppins',sans-serif" aria-hidden="true">Aa</span>
+            <span>Poppins + Playfair<small>Populer</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="inter">
+            <span class="font-sample" style="font-family:'Inter',sans-serif" aria-hidden="true">Aa</span>
+            <span>Inter + Lora<small>Netral &amp; rapi</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="montserrat">
+            <span class="font-sample" style="font-family:'Montserrat',sans-serif" aria-hidden="true">Aa</span>
+            <span>Montserrat + Merriweather<small>Tegas &amp; ramah</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="dmsans">
+            <span class="font-sample" style="font-family:'DM Sans',sans-serif" aria-hidden="true">Aa</span>
+            <span>DM Sans + DM Serif<small>Bersih &amp; elegan</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="manrope">
+            <span class="font-sample" style="font-family:'Manrope',sans-serif" aria-hidden="true">Aa</span>
+            <span>Manrope + Fraunces<small>Modern &amp; lembut</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="outfit">
+            <span class="font-sample" style="font-family:'Outfit',sans-serif" aria-hidden="true">Aa</span>
+            <span>Outfit + Bitter<small>Geometris</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="grotesk">
+            <span class="font-sample" style="font-family:'Space Grotesk',sans-serif" aria-hidden="true">Aa</span>
+            <span>Space Grotesk<small>Teknis &amp; unik</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="rubik">
+            <span class="font-sample" style="font-family:'Rubik',sans-serif" aria-hidden="true">Aa</span>
+            <span>Rubik + Roboto Slab<small>Bulat &amp; mantap</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="sora">
+            <span class="font-sample" style="font-family:'Sora',sans-serif" aria-hidden="true">Aa</span>
+            <span>Sora + Libre Baskerville<small>Startup &amp; tegas</small></span>
+          </button>
+        </div>
+      </div>
+      <div class="palette-picker">
+        <button class="palette-btn" id="paletteBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="paletteMenu" aria-label="Ganti palet warna" title="Ganti palet warna">
+          <span class="palette-dots" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Pilih palet warna" hidden>
+          <p class="palette-menu-label">Palet warna</p>
+          <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="warm">
+            <span class="swatch" style="--s1:#ff5a1f;--s2:#f2ece1" aria-hidden="true"></span>
+            <span>Oranye &amp; krem<small>Palet awal</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="navy">
+            <span class="swatch" style="--s1:#10233c;--s2:#b0892f" aria-hidden="true"></span>
+            <span>Biru tua &amp; emas<small>Formal &amp; mewah</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="forest">
+            <span class="swatch" style="--s1:#12291f;--s2:#2f7d5a" aria-hidden="true"></span>
+            <span>Hijau pinus &amp; krem<small>Alami &amp; tenang</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="plum">
+            <span class="swatch" style="--s1:#2a1b33;--s2:#8b3a62" aria-hidden="true"></span>
+            <span>Plum &amp; rose<small>Kreatif &amp; halus</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="teal">
+            <span class="swatch" style="--s1:#0f2b2f;--s2:#0f766e" aria-hidden="true"></span>
+            <span>Teal &amp; mint<small>Segar &amp; bersih</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="slate">
+            <span class="swatch" style="--s1:#1f2933;--s2:#3f5b8b" aria-hidden="true"></span>
+            <span>Grafit &amp; baja<small>Netral &amp; tegas</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="burgundy">
+            <span class="swatch" style="--s1:#2b1216;--s2:#9b2226" aria-hidden="true"></span>
+            <span>Marun &amp; gading<small>Klasik &amp; berani</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="indigo">
+            <span class="swatch" style="--s1:#1b1f4b;--s2:#4f46e5" aria-hidden="true"></span>
+            <span>Indigo &amp; lavender<small>Modern &amp; digital</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="sage">
+            <span class="swatch" style="--s1:#24312a;--s2:#6b7f3a" aria-hidden="true"></span>
+            <span>Zaitun &amp; sage<small>Organik &amp; hangat</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="ocean">
+            <span class="swatch" style="--s1:#0b2a3f;--s2:#0e7490" aria-hidden="true"></span>
+            <span>Samudra &amp; biru es<small>Sejuk &amp; profesional</small></span>
+          </button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
+        <svg class="theme-ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="theme-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="checkout.html">Checkout</a>
+        <span aria-hidden="true">/</span>
+        <span class="current">Pembayaran</span>
+      </nav>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Pembayaran aman &amp; terverifikasi</p>
+      <h1>Bayar pesanan, <em>produksi langsung jalan</em>.</h1>
+      <p class="lead">Selesaikan pembayaran sebelum batas waktu. Setelah terverifikasi, pesanan masuk antrean produksi dan bisa dipantau di halaman lacak.</p>
+    </div>
+  </section>
+
+  <div class="wrap ord-main">
+    <ol class="ord-steps" aria-label="Tahap pemesanan">
+      <li class="is-lewat"><span>&#10003;</span> Data &amp; pengiriman</li>
+      <li class="is-on"><span>2</span> Pembayaran</li>
+      <li><span>3</span> Pesanan diproses</li>
+    </ol>
+
+    <div class="ord-grid" id="bayarIsi"></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="CetakRapi">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="dot dot-a"></span>
+          <span class="dot dot-b"></span>
+          <span class="dot dot-c"></span>
+        </span>
+        <span class="brand-name">CetakRapi</span>
+      </a>
+      <p>Percetakan digital untuk bisnis kecil yang ingin terlihat besar. Berdiri sejak 2016 di Bandung.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Produk</h3>
+      <ul>
+        <li><a href="produk.html?kategori=kartu-nama">Kartu nama</a></li>
+        <li><a href="produk.html?kategori=brosur">Brosur &amp; flyer</a></li>
+        <li><a href="produk.html?kategori=stiker">Stiker &amp; label</a></li>
+        <li><a href="produk.html?kategori=kemasan">Kemasan</a></li>
+        <li><a href="produk.html?kategori=banner">Banner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Perusahaan</h3>
+      <ul>
+        <li><a href="layanan.html">Layanan</a></li>
+        <li><a href="kategori.html">Kategori produk</a></li>
+        <li><a href="produk.html">Daftar produk</a></li>
+        <li><a href="index.html#harga">Harga</a></li>
+        <li><a href="kontak.html">Kontak kami</a></li>
+        <li><a href="lacak.html">Lacak pesanan</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Workshop</h3>
+      <ul>
+        <li>Jl. Contoh Rapi No. 21<br>Bandung, Jawa Barat 40123</li>
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890</a></li>
+        <li><a href="mailto:halo@cetakrapi.id">halo@cetakrapi.id</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> CetakRapi. Harga belum termasuk ongkir luar kota.</p>
+    <p>Cetak digital · Offset · Large format</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="produk-data.js"></script>
+<script src="pesanan.js"></script>
+</body>
+</html>
