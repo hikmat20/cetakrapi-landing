@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Dependensi & build (kalau nanti dipindah ke Laravel/Vite)
+node_modules/
+vendor/
+dist/
+public/build/
+.env
+.env.*
+!.env.example
+
+# Log
+*.log
+
+# metadata Freebuff
+.freebuff-project-files.json

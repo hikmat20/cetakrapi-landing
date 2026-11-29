@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var r = document.documentElement;
+      if (localStorage.getItem('cetakrapi-theme') === 'dark') r.setAttribute('data-theme', 'dark');
+      if (localStorage.getItem('cetakrapi-palette') === 'navy') r.setAttribute('data-palette', 'navy');
+    } catch (e) {}
+  })();
+</script>
+<title>Detail Produk — CetakRapi</title>
+<meta name="description" content="Detail produk percetakan CetakRapi: deskripsi, spesifikasi bahan, ukuran, finishing, minimal order, dan estimasi pengerjaan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="palette.css">
+</head>
+<body>
+
+<a class="skip" href="#detailRoot">Lompat ke detail produk</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="CetakRapi, ke halaman utama">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="dot dot-a"></span>
+        <span class="dot dot-b"></span>
+        <span class="dot dot-c"></span>
+      </span>
+      <span class="brand-name">CetakRapi</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="layanan.html">Layanan</a>
+      <a href="produk.html">Produk</a>
+      <a href="kategori.html">Kategori</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="kontak.html">Kontak</a>
+      <a class="btn btn-ink nav-cta" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20tanya%20soal%20cetak." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="palette-picker">
+        <button class="palette-btn" id="paletteBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="paletteMenu" aria-label="Ganti palet warna" title="Ganti palet warna">
+          <span class="palette-dots" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Pilih palet warna" hidden>
+          <p class="palette-menu-label">Palet warna</p>
+          <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="warm">
+            <span class="swatch swatch-warm" aria-hidden="true"></span>
+            <span>Oranye &amp; krem<small>Palet awal</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="navy">
+            <span class="swatch swatch-navy" aria-hidden="true"></span>
+            <span>Biru tua &amp; emas<small>Versi baru</small></span>
+          </button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
+        <svg class="theme-ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="theme-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="detail">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="produk.html">Produk</a>
+        <span aria-hidden="true">/</span>
+        <a id="crumbKategori" href="produk.html">Kategori</a>
+        <span aria-hidden="true">/</span>
+        <span class="current" id="crumbNow">Detail produk</span>
+      </nav>
+
+      <div id="detailRoot">
+        <div class="detail-grid">
+
+          <div>
+            <div class="media-viewer" id="mediaViewer" tabindex="0" role="button" aria-label="Buka video dan foto produk ukuran besar"></div>
+            <div class="zoom-thumbs" id="mediaThumbs" aria-label="Pilih video atau foto produk"></div>
+            <p class="form-note">Klik video atau foto untuk membuka tampilan lebih besar. Foto adalah contoh hasil cetak; warna akhir bisa sedikit berbeda tergantung layar dan bahan.</p>
+          </div>
+
+          <div class="detail-info">
+            <span class="pcard-cat" id="dKategori">Produk</span>
+            <h1 id="dNama">Memuat produk…</h1>
+            <p class="detail-lead" id="dLead"></p>
+
+            <div class="detail-price">
+              <strong id="dHarga">—</strong>
+              <span id="dSatuan"></span>
+            </div>
+
+            <ul class="detail-highlights" id="dUnggulan"></ul>
+
+            <div class="detail-actions">
+              <a class="btn btn-accent" id="dWa" href="https://wa.me/6281234567890" target="_blank" rel="noopener">
+                Pesan lewat WhatsApp
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <button class="btn btn-ghost" type="button" id="dAddToCart">+ Tambah ke keranjang</button>
+              <a class="btn btn-ghost" href="produk.html">Lihat semua produk</a>
+            </div>
+
+            <div class="detail-meta">
+              <div>Minimal order<strong id="dMin">—</strong></div>
+              <div>Estimasi produksi<strong id="dProduksi">—</strong></div>
+              <div>Sudah termasuk<strong>Cek file &amp; proof digital</strong></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="detail-body">
+          <div>
+            <h2>Deskripsi produk</h2>
+            <div id="dDeskripsi"></div>
+
+            <h2>Sebelum masuk produksi</h2>
+            <p>
+              Semua pesanan melewati pengecekan manual: resolusi minimal 300 dpi, mode warna CMYK,
+              tambahan bleed 3 mm, dan area aman untuk teks. Kalau ada bagian file yang berisiko
+              terpotong atau pecah, kami kabari dulu lewat WhatsApp sebelum mencetak.
+            </p>
+            <p>
+              Butuh jumlah lebih banyak atau ukuran berbeda? Harga per unit akan turun dan
+              spesifikasi bisa disesuaikan. Kirim detailnya, kami hitung ulang tanpa biaya.
+            </p>
+          </div>
+
+          <aside class="spec-card">
+            <h2>Spesifikasi</h2>
+            <table class="spec-table">
+              <tbody id="dSpesifikasi"></tbody>
+            </table>
+          </aside>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="related" id="relatedSection" style="padding-bottom:88px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Produk terkait</p>
+        <h2>Biasanya dipesan bersama.</h2>
+      </div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="cta-kicker">Masih ragu soal bahan?</p>
+        <h2>Kirim filenya, kami cek dulu.</h2>
+        <p class="cta-sub">Cek file dan proof digital gratis, tanpa minimum order.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-ink" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20cek%20file%20sebelum%20cetak." target="_blank" rel="noopener">Chat WhatsApp</a>
+        <a class="btn btn-outline-ink" href="kontak.html">Kontak kami</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="CetakRapi">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="dot dot-a"></span>
+          <span class="dot dot-b"></span>
+          <span class="dot dot-c"></span>
+        </span>
+        <span class="brand-name">CetakRapi</span>
+      </a>
+      <p>Percetakan digital untuk bisnis kecil yang ingin terlihat besar. Berdiri sejak 2016 di Bandung.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Produk</h3>
+      <ul>
+        <li><a href="produk.html?kategori=kartu-nama">Kartu nama</a></li>
+        <li><a href="produk.html?kategori=brosur">Brosur &amp; flyer</a></li>
+        <li><a href="produk.html?kategori=stiker">Stiker &amp; label</a></li>
+        <li><a href="produk.html?kategori=kemasan">Kemasan</a></li>
+        <li><a href="produk.html?kategori=banner">Banner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Perusahaan</h3>
+      <ul>
+        <li><a href="layanan.html">Layanan</a></li>
+        <li><a href="kategori.html">Kategori produk</a></li>
+        <li><a href="produk.html">Daftar produk</a></li>
+        <li><a href="index.html#harga">Harga</a></li>
+        <li><a href="kontak.html">Kontak kami</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Workshop</h3>
+      <ul>
+        <li>Jl. Contoh Rapi No. 21<br>Bandung, Jawa Barat 40123</li>
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890</a></li>
+        <li><a href="mailto:halo@cetakrapi.id">halo@cetakrapi.id</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> CetakRapi. Harga belum termasuk ongkir luar kota.</p>
+    <p>Cetak digital · Offset · Large format</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media produk ukuran besar" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup tampilan media">&times;</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Media sebelumnya">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Media berikutnya">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="lightbox-stage" id="lightboxStage"></div>
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<script src="script.js"></script>
+<script src="produk-data.js"></script>
+<script src="produk.js"></script>
+<script src="keranjang.js"></script>
+</body>
+</html>

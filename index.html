@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var r = document.documentElement;
+      if (localStorage.getItem('cetakrapi-theme') === 'dark') r.setAttribute('data-theme', 'dark');
+      if (localStorage.getItem('cetakrapi-palette') === 'navy') r.setAttribute('data-palette', 'navy');
+    } catch (e) {}
+  })();
+</script>
+<title>CetakRapi — Percetakan Digital Cepat, Rapi, Tanpa Drama</title>
+<meta name="description" content="Percetakan digital untuk kartu nama, brosur, stiker, kemasan, banner, dan undangan. Kualitas cetak tajam, produksi mulai 6 jam, gratis cek file sebelum produksi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+
+<a class="skip" href="#layanan">Lompat ke layanan</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="CetakRapi, kembali ke atas">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="dot dot-a"></span>
+        <span class="dot dot-b"></span>
+        <span class="dot dot-c"></span>
+      </span>
+      <span class="brand-name">CetakRapi</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="layanan.html">Layanan</a>
+      <a href="produk.html">Produk</a>
+      <a href="kategori.html">Kategori</a>
+      <a href="#harga">Harga</a>
+      <a href="kontak.html">Kontak</a>
+      <a class="btn btn-ink nav-cta" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20tanya%20soal%20cetak." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="palette-picker">
+        <button class="palette-btn" id="paletteBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="paletteMenu" aria-label="Ganti palet warna" title="Ganti palet warna">
+          <span class="palette-dots" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Pilih palet warna" hidden>
+          <p class="palette-menu-label">Palet warna</p>
+          <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="warm">
+            <span class="swatch swatch-warm" aria-hidden="true"></span>
+            <span>Oranye &amp; krem<small>Palet awal</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="navy">
+            <span class="swatch swatch-navy" aria-hidden="true"></span>
+            <span>Biru tua &amp; emas<small>Versi baru</small></span>
+          </button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Aktifkan mode gelap" title="Mode gelap">
+        <svg class="theme-ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="theme-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Slider banner promo -->
+  <section class="promo promo-after-header" aria-label="Banner promosi">
+    <div class="wrap">
+      <div class="promo-viewport" id="promoViewport">
+        <div class="promo-track" id="promoTrack">
+
+          <article class="promo-slide promo-a">
+            <div class="promo-copy">
+              <p class="promo-kicker">Promo bulan ini</p>
+              <h2>Diskon 15% untuk cetak brosur 500 lembar</h2>
+              <p class="promo-text">Termasuk lipat tiga dan laminasi doff. Cukup kirim file, sisanya kami urus.</p>
+              <a class="btn btn-accent promo-btn" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20ambil%20promo%20brosur%20500%20lembar." target="_blank" rel="noopener">Ambil promo brosur</a>
+            </div>
+            <div class="promo-media">
+              <img src="assets/produk-brosur-lipat3.jpg" alt="Brosur lipat tiga dengan blok warna krem dan terakota" width="1184" height="880" loading="eager">
+            </div>
+          </article>
+
+          <article class="promo-slide promo-b">
+            <div class="promo-copy">
+              <p class="promo-kicker">Undangan premium</p>
+              <h2>Wax seal &amp; pita satin gratis</h2>
+              <p class="promo-text">Untuk pemesanan 100 undangan ke atas. Bisa tambah emboss nama dan label tamu.</p>
+              <a class="btn btn-accent promo-btn" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20ambil%20promo%20undangan%20100%20pcs." target="_blank" rel="noopener">Ambil promo undangan</a>
+            </div>
+            <div class="promo-media">
+              <img src="assets/produk-undangan.jpg" alt="Undangan premium dengan wax seal dan pita satin" width="1184" height="880" loading="lazy">
+            </div>
+          </article>
+
+          <article class="promo-slide promo-c">
+            <div class="promo-copy">
+              <p class="promo-kicker">Stiker &amp; label</p>
+              <h2>Gratis laminasi UV untuk stiker vinyl</h2>
+              <p class="promo-text">Minimal 100 pcs, tahan air dan gores. Bisa cutting mengikuti bentuk logo.</p>
+              <a class="btn btn-accent promo-btn" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20ambil%20promo%20stiker%20vinyl." target="_blank" rel="noopener">Ambil promo stiker</a>
+            </div>
+            <div class="promo-media">
+              <img src="assets/produk-stiker-vinyl.jpg" alt="Lembar stiker vinyl dengan satu stiker terkelupas" width="1184" height="880" loading="lazy">
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="promo-controls">
+        <div class="promo-dots" id="promoDots"></div>
+        <div class="promo-arrows">
+          <button class="promo-arrow" id="promoPrev" type="button" aria-label="Promo sebelumnya">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="promo-arrow" id="promoNext" type="button" aria-label="Promo berikutnya">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Percetakan digital · Bandung &amp; kirim se-Indonesia</p>
+        <h1>Cetak rapi, <em>terlihat</em> profesional.</h1>
+        <p class="lead">
+          Dari kartu nama sampai kemasan produk, semua dicetak dengan warna yang akurat
+          dan hasil potong yang presisi. Cukup kirim file, kami cek dulu sebelum masuk mesin —
+          gratis, tanpa minimum order.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20minta%20penawaran%20cetak." target="_blank" rel="noopener">
+            Minta penawaran
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#portofolio">Lihat hasil cetak</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>1.200+</dt><dd>klien bisnis</dd></div>
+          <div><dt>4,9/5</dt><dd>rating pelanggan</dd></div>
+          <div><dt>6 jam</dt><dd>produksi kilat</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="hero-photo">
+          <img src="assets/hero-print.jpg" alt="Kartu nama, brosur, stiker, dan dus kemasan hasil cetak CetakRapi" width="1184" height="880" loading="eager">
+        </figure>
+        <div class="float-card">
+          <span class="float-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H4zM8 7V5h8v2"/><path d="M8 13h8"/></svg>
+          </span>
+          <div>
+            <strong>Gratis cek file</strong>
+            <span>Warna, margin, dan resolusi kami periksa sebelum cetak.</span>
+          </div>
+        </div>
+        <span class="float-tag">Ready &lt; 24 jam</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="strip" aria-label="Dipercaya oleh">
+    <div class="wrap strip-inner">
+      <span class="strip-label">Dipercaya oleh</span>
+      <ul class="strip-list">
+        <li>Kopi Senja</li>
+        <li>Rumah Atsiri</li>
+        <li>Studio Lumen</li>
+        <li>Bakery Dua</li>
+        <li>Yayasan Cendekia</li>
+        <li>Klinik Sehatra</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Layanan -->
+  <section class="section" id="layanan">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Layanan</p>
+        <h2>Satu tempat untuk semua kebutuhan cetak.</h2>
+        <p class="section-sub">Digital printing, offset kecil, dan large format — jadi Anda tidak perlu berpindah vendor untuk urusan yang saling berkaitan.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/><path d="M7 14h6"/></svg>
+          </span>
+          <h3>Kartu Nama &amp; Stationery</h3>
+          <p>Kartu nama, kop surat, amplop, dan map folder. Pilihan kertas AC 260–400 gsm, spot UV, dan hot print.</p>
+          <p class="price-line">Mulai <strong>Rp 35.000</strong> / 100 pcs</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
+          </span>
+          <h3>Brosur, Flyer &amp; Katalog</h3>
+          <p>Ukuran A5 sampai A3, lipat 2 atau 3, art paper 120–150 gsm. Cocok untuk promo, menu, dan profil perusahaan.</p>
+          <p class="price-line">Mulai <strong>Rp 700</strong> / lembar</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <h3>Stiker &amp; Label</h3>
+          <p>Vinyl tahan air, chromo, transparan, dan kraft. Bisa cutting mengikuti bentuk logo, plus laminasi doff atau glossy.</p>
+          <p class="price-line">Mulai <strong>Rp 15.000</strong> / 20 pcs</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg>
+          </span>
+          <h3>Kemasan &amp; Box</h3>
+          <p>Dus makanan, rigid box, standing pouch, hingga sleeve. Termasuk uji lipat supaya hasil jadi tidak meleset.</p>
+          <p class="price-line">Mulai <strong>Rp 3.500</strong> / pcs</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="10" rx="1.5"/><path d="M12 14v6M8 20h8"/></svg>
+          </span>
+          <h3>Banner &amp; Large Format</h3>
+          <p>Spanduk, X-banner, roll-up, backdrop event, dan signage outdoor dengan bahan flexi atau albatros.</p>
+          <p class="price-line">Mulai <strong>Rp 65.000</strong> / m²</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 19V9l6-5 6 5v10"/><path d="M10 19v-5h4v5"/></svg>
+          </span>
+          <h3>Undangan &amp; Perlengkapan Acara</h3>
+          <p>Undangan premium, sertifikat, name tag, dan ID card. Bisa ditambah emboss, wax seal, dan tinta metalik.</p>
+          <p class="price-line">Mulai <strong>Rp 2.500</strong> / pcs</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kenapa kami -->
+  <section class="dark">
+    <div class="wrap dark-grid">
+      <div>
+        <p class="eyebrow eyebrow-light">Kenapa CetakRapi</p>
+        <h2 class="h2-light">Cetak itu soal detail. Kami yang jaga detailnya.</h2>
+        <p class="dark-lead">Sebagian besar masalah cetak bukan soal harga, tapi soal file yang salah, warna yang bergeser, dan tenggat yang melewati acara. Tiga hal itu yang kami rapikan.</p>
+
+        <ul class="checks">
+          <li>
+            <span class="check-ic" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            <div><strong>Proof digital sebelum produksi</strong><span>Anda melihat hasil akhirnya dulu, bukan setelah 500 lembar tercetak.</span></div>
+          </li>
+          <li>
+            <span class="check-ic" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            <div><strong>Kalibrasi warna tiap pagi</strong><span>Profil ICC diperbarui harian, jadi warna merah di layar tetap merah di kertas.</span></div>
+          </li>
+          <li>
+            <span class="check-ic" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            <div><strong>Tenggat tertulis di nota</strong><span>Kalau kami lewat dari jadwal, ongkir kami yang tanggung.</span></div>
+          </li>
+          <li>
+            <span class="check-ic" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            <div><strong>Satu orang yang bisa Anda hubungi</strong><span>Admin kami yang mengurus pesanan Anda dari awal sampai kirim.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="dark-photo">
+        <img src="assets/cards.jpg" alt="Tumpukan kartu nama cetak tebal dengan tepi berwarna" width="1024" height="1024" loading="lazy">
+        <figcaption>Kartu nama AC 400 gsm, laminasi doff, tepi orange.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Harga -->
+  <section class="section" id="harga">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Harga</p>
+        <h2>Pilih sesuai tenggat Anda.</h2>
+        <p class="section-sub">Semua paket sudah termasuk cek file, proof digital, dan packing aman. Harga akhir menyesuaikan bahan dan jumlah.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Reguler</h3>
+          <p class="plan-note">Untuk stok bulanan dan pesanan terencana.</p>
+          <p class="plan-price"><span>Rp</span>45<small>rb</small> <em>mulai</em></p>
+          <p class="plan-time">3–5 hari kerja</p>
+          <ul class="plan-list">
+            <li>Cek file &amp; proof digital</li>
+            <li>Kertas art paper / HVS</li>
+            <li>Minimal 50 pcs</li>
+            <li>Ambil sendiri atau kirim reguler</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20paket%20Reguler." target="_blank" rel="noopener">Pilih Reguler</a>
+        </article>
+
+        <article class="plan plan-pop">
+          <span class="plan-badge">Paling dipilih</span>
+          <h3>Bisnis</h3>
+          <p class="plan-note">Untuk launching, pameran, dan kebutuhan brand.</p>
+          <p class="plan-price"><span>Rp</span>150<small>rb</small> <em>mulai</em></p>
+          <p class="plan-time">24 jam setelah approval</p>
+          <ul class="plan-list">
+            <li>Semua di paket Reguler</li>
+            <li>Bahan premium &amp; laminasi</li>
+            <li>Prioritas antrean produksi</li>
+            <li>Gratis ongkir area kota</li>
+            <li>Pendampingan desain 1 sesi</li>
+          </ul>
+          <a class="btn btn-accent btn-block" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20paket%20Bisnis." target="_blank" rel="noopener">Pilih Bisnis</a>
+        </article>
+
+        <article class="plan">
+          <h3>Kilat</h3>
+          <p class="plan-note">Untuk acara yang sudah di depan mata.</p>
+          <p class="plan-price"><span>Rp</span>275<small>rb</small> <em>mulai</em></p>
+          <p class="plan-time">6–8 jam, same day</p>
+          <ul class="plan-list">
+            <li>Semua di paket Bisnis</li>
+            <li>Produksi didahulukan</li>
+            <li>Kurir instan sampai rumah</li>
+            <li>Update progres via WhatsApp</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20butuh%20cetak%20kilat%20hari%20ini." target="_blank" rel="noopener">Pilih Kilat</a>
+        </article>
+      </div>
+
+      <p class="fineprint">Belum yakin harus pilih yang mana? Kirim detail kebutuhan Anda, kami hitung gratis dan tanpa komitmen.</p>
+    </div>
+  </section>
+
+  <!-- Portofolio -->
+  <section class="section section-tight" id="portofolio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Portofolio</p>
+        <h2>Beberapa hasil terakhir.</h2>
+        <p class="section-sub">Semua dicetak dan dipotong di workshop kami sendiri, bukan disubkan ke pihak lain.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="tile">
+          <img src="assets/packaging.jpg" alt="Dus kemasan kraft dengan label cetak orange" width="1024" height="1024" loading="lazy">
+          <figcaption><span>Kemasan</span><strong>Dus kraft + label custom</strong></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="assets/banner.jpg" alt="Roll-up banner dan poster large format di studio cetak" width="1024" height="1024" loading="lazy">
+          <figcaption><span>Large format</span><strong>Roll-up &amp; poster event</strong></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="assets/invitation.jpg" alt="Set undangan cetak tebal dengan pita dan wax seal" width="1024" height="1024" loading="lazy">
+          <figcaption><span>Undangan</span><strong>Undangan premium + wax seal</strong></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="assets/hero-print.jpg" alt="Paket stationery brand: kartu nama, brosur, dan stiker" width="1184" height="880" loading="lazy">
+          <figcaption><span>Stationery</span><strong>Paket identitas brand</strong></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proses -->
+  <section class="section section-tight" id="proses">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Proses</p>
+        <h2>Dari file ke kertas dalam empat langkah.</h2>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Kirim file &amp; detail</h3>
+          <p>Cukup chat WhatsApp dengan file PDF, AI, atau Corel Anda. Belum punya desain? Tim kami bisa bantu.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>Cek file &amp; proof</h3>
+          <p>Kami periksa resolusi, margin, dan mode warna, lalu kirim proof digital untuk Anda setujui.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>Produksi</h3>
+          <p>Masuk mesin sesuai jadwal yang tertulis di nota. Anda dapat foto progres saat barang jadi.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <h3>Kirim atau ambil</h3>
+          <p>Packing rapi dan aman. Bisa diambil di workshop atau dikirim ke alamat Anda hari itu juga.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Kata klien</p>
+        <h2>Yang paling sering mereka bilang.</h2>
+      </div>
+
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“Warnanya persis seperti di layar. Buat brand yang jualan online, ini penting banget karena foto produk harus sesuai aslinya.”</p>
+          <footer><span class="avatar" aria-hidden="true">RA</span><div><strong>Rani A.</strong><span>Pemilik brand perawatan kulit</span></div></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Saya minta cetak 300 undangan, dikasih proof dulu, jadi tenang. Datang dua hari lebih cepat dari jadwal.”</p>
+          <footer><span class="avatar" aria-hidden="true">DH</span><div><strong>Dimas H.</strong><span>Wedding organizer</span></div></footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Sebagai kafe kecil, saya butuh pesanan sedikit tapi sering. Tidak ada minimum order, dan adminnya cepat balas.”</p>
+          <footer><span class="avatar" aria-hidden="true">SL</span><div><strong>Sari L.</strong><span>Owner kedai kopi</span></div></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-intro">
+        <p class="eyebrow">FAQ</p>
+        <h2>Pertanyaan yang sering masuk.</h2>
+        <p class="section-sub">Kalau yang Anda cari belum ada di sini, tanya langsung lewat WhatsApp — biasanya dibalas di bawah 10 menit pada jam kerja.</p>
+        <a class="link-arrow" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tanya%20sesuatu." target="_blank" rel="noopener">Tanya admin
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Format file apa yang paling aman?</summary>
+          <p>PDF dengan semua font sudah di-outline, mode warna CMYK, resolusi minimal 300 dpi, dan tambahan bleed 3 mm di setiap sisi. Kami tetap cek ulang dan memberi tahu kalau ada yang perlu diperbaiki.</p>
+        </details>
+        <details>
+          <summary>Bisa bantu desain kalau saya belum punya file?</summary>
+          <p>Bisa. Untuk desain sederhana seperti flyer, stiker, atau kartu nama, ada biaya mulai Rp 75.000 per desain. Untuk kemasan dan identitas brand, kami buat penawaran terpisah.</p>
+        </details>
+        <details>
+          <summary>Hasil cetak tidak sesuai, bagaimana?</summary>
+          <p>Kalau kesalahan berasal dari sisi kami — warna meleset, potong tidak presisi, atau jumlah kurang — kami cetak ulang tanpa biaya. Cukup kirim foto barangnya dalam 3 hari setelah terima.</p>
+        </details>
+        <details>
+          <summary>Bisa kirim ke luar kota?</summary>
+          <p>Bisa, ke seluruh Indonesia lewat ekspedisi rekanan. Untuk paket Bisnis, ongkir gratis khusus area kota. Untuk luar kota, ongkir dihitung setelah barang selesai ditimbang.</p>
+        </details>
+        <details>
+          <summary>Berapa minimal order?</summary>
+          <p>Tidak ada minimal order untuk digital printing. Satu lembar pun kami layani. Minimal jumlah hanya berlaku untuk pesanan offset dalam jumlah besar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="cta-kicker">Butuh cetak hari ini?</p>
+        <h2>Kirim filenya, sisanya kami urus.</h2>
+        <p class="cta-sub">Konsultasi gratis, penawaran dalam 15 menit pada jam kerja.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-ink" href="https://wa.me/6281234567890?text=Halo%20CetakRapi%2C%20saya%20mau%20cetak%20hari%20ini." target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.36-.54.05-1.05.24-3.54-.74-3.01-1.19-4.9-4.31-5.05-4.51-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4.002.57.01.19.008.44-.07.68.52.25.6.85 2.06.93 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.52.3.15.47.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.41z"/></svg>
+          Chat WhatsApp
+        </a>
+        <a class="btn btn-outline-ink" href="tel:+6281234567890">(0812) 3456-7890</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="CetakRapi">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="dot dot-a"></span>
+          <span class="dot dot-b"></span>
+          <span class="dot dot-c"></span>
+        </span>
+        <span class="brand-name">CetakRapi</span>
+      </a>
+      <p>Percetakan digital untuk bisnis kecil yang ingin terlihat besar. Berdiri sejak 2016 di Bandung.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Layanan</h3>
+      <ul>
+        <li><a href="#layanan">Kartu nama</a></li>
+        <li><a href="#layanan">Brosur &amp; flyer</a></li>
+        <li><a href="#layanan">Stiker &amp; label</a></li>
+        <li><a href="#layanan">Kemasan</a></li>
+        <li><a href="#layanan">Banner</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Jam buka</h3>
+      <ul>
+        <li>Senin–Jumat · 08.00–18.00</li>
+        <li>Sabtu · 08.00–15.00</li>
+        <li>Minggu &amp; libur nasional · tutup</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Workshop</h3>
+      <ul>
+        <li>Jl. Contoh Rapi No. 21<br>Bandung, Jawa Barat 40123</li>
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">0812-3456-7890</a></li>
+        <li><a href="mailto:halo@cetakrapi.id">halo@cetakrapi.id</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> CetakRapi. Harga belum termasuk ongkir luar kota.</p>
+    <p>Cetak digital · Offset · Large format</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="slider.js"></script>
+</body>
+</html>
