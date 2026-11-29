@@ -1,6 +1,6 @@
 /* CetakRapi — checkout, pembayaran, dan pelacakan pesanan */
 
-.ord-main { padding: 38px 0 90px; }
+.ord-main { padding-top: 38px; padding-bottom: 90px; }
 
 /* ---------- tahap pemesanan ---------- */
 
@@ -273,7 +273,7 @@
 .ord-total-besar span { font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .ord-total-besar strong { font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -0.04em; line-height: 1.1; }
 .ord-total-besar small { font-size: 12.5px; color: var(--muted); }
-.ord-total-besar small b { color: var(--ink); letter-spacing: 0.02em; }
+.ord-total-besar small b { color: var(--ink); letter-spacing: 0.02em; white-space: nowrap; }
 
 .ord-instruksi { display: grid; gap: 14px; font-size: 14px; color: var(--ink-soft); }
 .ord-instruksi p { line-height: 1.65; }
@@ -403,11 +403,21 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   flex-wrap: wrap;
   margin-bottom: 20px;
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
 }
-.ord-lacak-head h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -0.03em; }
+.ord-lacak-head h2 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.ord-lacak-head .ord-badge { flex-wrap: wrap; max-width: 100%; white-space: normal; }
 
 .ord-stepper-panel { padding: 22px 26px; margin-bottom: 20px; }
 .ord-stepper {
@@ -516,25 +526,84 @@
   .ord-grid,
   .ord-lacak-grid { grid-template-columns: 1fr; }
   .ord-side { position: static; }
-  .ord-lacak-grid > aside { order: -1; }
 }
 
 @media (max-width: 620px) {
-  .ord-main { padding: 26px 0 64px; }
-  .ord-panel { padding: 20px 18px 22px; }
-  .ord-steps { gap: 8px 16px; font-size: 12px; }
+  .ord-main { padding-top: 22px; padding-bottom: 56px; }
+  .ord-panel { padding: 18px 16px 20px; border-radius: 16px; }
+  .ord-panel h2 { font-size: 18px; }
+
+  /* Hero dibuat lebih ringkas supaya form cepat terlihat. */
+  body[data-pesanan] .page-hero { padding: 26px 0 26px; }
+  body[data-pesanan] .page-hero .crumbs { margin-bottom: 14px; }
+  body[data-pesanan] .page-hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  body[data-pesanan] .page-hero h1 {
+    font-size: clamp(1.65rem, 7.3vw, 2rem);
+    max-width: none;
+    margin-bottom: 12px;
+  }
+  body[data-pesanan] .page-hero .lead { font-size: 14px; line-height: 1.6; }
+
+  /* Tahap pemesanan: tiga kolom sejajar, bukan wrap 1+2+1. */
+  .ord-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  .ord-steps li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .ord-steps li span { width: 24px; height: 24px; font-size: 11px; }
+
   .ord-form-row,
   .form-row { grid-template-columns: 1fr; }
-  .ord-stepper { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Stepper pelacakan: garis penghubung vertikal. */
+  .ord-stepper { grid-template-columns: 1fr; gap: 0; }
   .ord-stepper li {
     grid-template-columns: 28px 1fr;
     justify-items: start;
     align-items: center;
     text-align: left;
     gap: 12px;
+    padding: 0 0 16px;
   }
-  .ord-stepper li::before { display: none; }
+  .ord-stepper li:last-child { padding-bottom: 0; }
+  .ord-stepper li::before,
+  .ord-stepper li:first-child::before {
+    display: block;
+    top: 30px;
+    bottom: 0;
+    left: 13px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
   .ord-step-label { font-size: 12.5px; }
+
+  .ord-lacak-head { padding: 18px 16px; margin-bottom: 16px; }
+
+  .ord-cari { padding: 18px 16px; margin-bottom: 24px; }
+  .ord-cari-row { gap: 8px; }
+  .ord-cari-row input { flex: 1 1 100%; }
+  .ord-cari-row .btn { width: 100%; }
+
+  .ord-opsi-item { padding: 13px 14px; gap: 10px; }
+  .ord-opsi-body strong { font-size: 14px; }
+
   .ord-qr-wrap { gap: 14px; }
+  .ord-qr { width: 132px; height: 132px; }
   .ord-total-besar { padding: 18px; }
+  .ord-side > .ord-aman { padding: 0 4px; }
+  .ord-aksi .btn { width: 100%; }
 }
