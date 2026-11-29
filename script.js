@@ -1,4 +1,5 @@
-// CetakRapi — interaksi kecil: menu mobile, bayangan nav, dan tahun footer.
+// CetakRapi — interaksi kecil: menu mobile, bayangan nav, tahun footer,
+// mode gelap, pemilih palet warna (10 pilihan) dan pemilih font (10 pilihan).
 
 (function () {
   const nav = document.getElementById('nav');
@@ -60,69 +61,99 @@
     });
   }
 
-  // Pemilih palet warna: oranye & krem (default) atau biru tua & emas.
-  const paletteBtn = document.getElementById('paletteBtn');
-  const paletteMenu = document.getElementById('paletteMenu');
-  if (paletteBtn && paletteMenu) {
-    const root = document.documentElement;
-    const items = paletteMenu.querySelectorAll('[data-palette-option]');
+  // Pemilih tampilan: satu penangan untuk palet warna dan jenis font.
+  const buatPemilih = function (config) {
+    const btn = document.getElementById(config.buttonId);
+    const menu = document.getElementById(config.menuId);
+    if (!btn || !menu) return;
 
-    const terapkanPalet = function (nama, simpan) {
-      if (nama === 'navy') {
-        root.setAttribute('data-palette', 'navy');
+    const root = document.documentElement;
+    const items = menu.querySelectorAll('[' + config.optionAttr + ']');
+
+    const terapkan = function (nama, simpan) {
+      if (nama === config.bawaan) {
+        root.removeAttribute(config.attr);
       } else {
-        root.removeAttribute('data-palette');
+        root.setAttribute(config.attr, nama);
       }
       items.forEach(function (item) {
-        item.setAttribute('aria-checked', String(item.dataset.paletteOption === nama));
+        item.setAttribute('aria-checked', String(item.getAttribute(config.optionAttr) === nama));
       });
       if (simpan) {
-        try { localStorage.setItem('cetakrapi-palette', nama); } catch (e) { /* diblokir */ }
+        try { localStorage.setItem(config.storageKey, nama); } catch (e) { /* diblokir */ }
       }
     };
 
-    const paletAktif = function () {
-      return root.getAttribute('data-palette') === 'navy' ? 'navy' : 'warm';
+    const aktif = function () {
+      return root.getAttribute(config.attr) || config.bawaan;
     };
 
     const tutupMenu = function () {
-      paletteMenu.hidden = true;
-      paletteBtn.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
     };
 
     const bukaMenu = function () {
-      paletteMenu.hidden = false;
-      paletteBtn.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
     };
 
-    terapkanPalet(paletAktif(), false);
+    terapkan(aktif(), false);
 
-    paletteBtn.addEventListener('click', function (event) {
+    btn.addEventListener('click', function (event) {
       event.stopPropagation();
-      if (paletteMenu.hidden) bukaMenu(); else tutupMenu();
+      if (menu.hidden) bukaMenu(); else tutupMenu();
     });
 
     items.forEach(function (item) {
       item.addEventListener('click', function () {
-        terapkanPalet(item.dataset.paletteOption, true);
+        terapkan(item.getAttribute(config.optionAttr), true);
         tutupMenu();
-        paletteBtn.focus();
+        btn.focus();
       });
     });
 
     document.addEventListener('click', function (event) {
-      if (paletteMenu.hidden) return;
-      if (paletteMenu.contains(event.target) || paletteBtn.contains(event.target)) return;
+      if (menu.hidden) return;
+      if (menu.contains(event.target) || btn.contains(event.target)) return;
       tutupMenu();
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !paletteMenu.hidden) {
-        tutupMenu();
-        paletteBtn.focus();
-      }
+      if (event.key !== 'Escape' || menu.hidden) return;
+      tutupMenu();
+      btn.focus();
     });
-  }
+  };
+
+  // Tambahan: tombol Esc di dalam menu juga menutup semua menu terbuka.
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.palette-menu').forEach(function (menu) {
+      if (!menu.hidden) menu.hidden = true;
+    });
+    document.querySelectorAll('.palette-btn').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  buatPemilih({
+    buttonId: 'paletteBtn',
+    menuId: 'paletteMenu',
+    attr: 'data-palette',
+    optionAttr: 'data-palette-option',
+    storageKey: 'cetakrapi-palette',
+    bawaan: 'warm'
+  });
+
+  buatPemilih({
+    buttonId: 'fontBtn',
+    menuId: 'fontMenu',
+    attr: 'data-font',
+    optionAttr: 'data-font-option',
+    storageKey: 'cetakrapi-font',
+    bawaan: 'jakarta'
+  });
 
   // Halaman kontak: susun pesan WhatsApp dari isian form.
   const waForm = document.getElementById('waForm');

@@ -1,0 +1,72 @@
+/* CetakRapi — 10 pilihan jenis font
+   Diaktifkan lewat [data-font="nama"] pada <html>. --sans dipakai untuk teks
+   dan judul, --serif dipakai untuk kata penekanan (italic) di judul besar. */
+
+/* 1. Bawaan: Plus Jakarta Sans + Instrument Serif (tanpa atribut) */
+[data-font="jakarta"] {
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+
+/* 2. Poppins + Playfair Display */
+[data-font="poppins"] {
+  --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Playfair Display", Georgia, serif;
+}
+
+/* 3. Inter + Lora */
+[data-font="inter"] {
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Lora", Georgia, serif;
+}
+
+/* 4. Montserrat + Merriweather */
+[data-font="montserrat"] {
+  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Merriweather", Georgia, serif;
+}
+
+/* 5. DM Sans + DM Serif Display */
+[data-font="dmsans"] {
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "DM Serif Display", Georgia, serif;
+}
+
+/* 6. Manrope + Fraunces */
+[data-font="manrope"] {
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+}
+
+/* 7. Outfit + Bitter */
+[data-font="outfit"] {
+  --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Bitter", Georgia, serif;
+}
+
+/* 8. Space Grotesk (satu keluarga untuk teks & penekanan) */
+[data-font="grotesk"] {
+  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Space Grotesk", system-ui, sans-serif;
+}
+[data-font="grotesk"] .hero h1 em,
+[data-font="grotesk"] .page-hero h1 em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* 9. Rubik + Roboto Slab */
+[data-font="rubik"] {
+  --sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Roboto Slab", Georgia, serif;
+}
+
+/* 10. Sora + Libre Baskerville */
+[data-font="sora"] {
+  --sans: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Libre Baskerville", Georgia, serif;
+}
+
+/* Judul serif punya tinggi huruf berbeda: rapikan sedikit */
+[data-font] .hero h1 em,
+[data-font] .page-hero h1 em { padding-right: 0.04em; }

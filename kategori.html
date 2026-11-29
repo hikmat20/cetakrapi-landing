@@ -8,7 +8,10 @@
     try {
       var r = document.documentElement;
       if (localStorage.getItem('cetakrapi-theme') === 'dark') r.setAttribute('data-theme', 'dark');
-      if (localStorage.getItem('cetakrapi-palette') === 'navy') r.setAttribute('data-palette', 'navy');
+      var pal = localStorage.getItem('cetakrapi-palette');
+      if (pal && pal !== 'warm') r.setAttribute('data-palette', pal);
+      var font = localStorage.getItem('cetakrapi-font');
+      if (font && font !== 'jakarta') r.setAttribute('data-font', font);
     } catch (e) {}
   })();
 </script>
@@ -16,11 +19,12 @@
 <meta name="description" content="Enam kategori produk percetakan CetakRapi: kartu nama & stationery, brosur, stiker, kemasan, banner, dan undangan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400..800&family=Lora:wght@400;600&family=Montserrat:wght@400..800&family=Merriweather:wght@400;700&family=DM+Sans:wght@400..800&family=DM+Serif+Display&family=Manrope:wght@400..800&family=Fraunces:wght@400..700&family=Outfit:wght@400..800&family=Bitter:wght@400;600&family=Space+Grotesk:wght@400..700&family=Rubik:wght@400..800&family=Roboto+Slab:wght@400;600&family=Sora:wght@400..800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="palette.css">
+<link rel="stylesheet" href="fonts.css">
 </head>
 <body>
 
@@ -48,18 +52,98 @@
 
     <div class="nav-tools">
       <div class="palette-picker">
+        <button class="palette-btn font-btn" id="fontBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="fontMenu" aria-label="Ganti jenis font" title="Ganti jenis font">
+          <span aria-hidden="true">Aa</span>
+        </button>
+        <div class="palette-menu font-menu" id="fontMenu" role="menu" aria-label="Pilih jenis font" hidden>
+          <p class="palette-menu-label">Jenis font</p>
+          <button type="button" role="menuitemradio" aria-checked="true" data-font-option="jakarta">
+            <span class="font-sample" style="font-family:'Plus Jakarta Sans',sans-serif" aria-hidden="true">Aa</span>
+            <span>Jakarta + Instrument<small>Default</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="poppins">
+            <span class="font-sample" style="font-family:'Poppins',sans-serif" aria-hidden="true">Aa</span>
+            <span>Poppins + Playfair<small>Populer</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="inter">
+            <span class="font-sample" style="font-family:'Inter',sans-serif" aria-hidden="true">Aa</span>
+            <span>Inter + Lora<small>Netral &amp; rapi</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="montserrat">
+            <span class="font-sample" style="font-family:'Montserrat',sans-serif" aria-hidden="true">Aa</span>
+            <span>Montserrat + Merriweather<small>Tegas &amp; ramah</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="dmsans">
+            <span class="font-sample" style="font-family:'DM Sans',sans-serif" aria-hidden="true">Aa</span>
+            <span>DM Sans + DM Serif<small>Bersih &amp; elegan</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="manrope">
+            <span class="font-sample" style="font-family:'Manrope',sans-serif" aria-hidden="true">Aa</span>
+            <span>Manrope + Fraunces<small>Modern &amp; lembut</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="outfit">
+            <span class="font-sample" style="font-family:'Outfit',sans-serif" aria-hidden="true">Aa</span>
+            <span>Outfit + Bitter<small>Geometris</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="grotesk">
+            <span class="font-sample" style="font-family:'Space Grotesk',sans-serif" aria-hidden="true">Aa</span>
+            <span>Space Grotesk<small>Teknis &amp; unik</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="rubik">
+            <span class="font-sample" style="font-family:'Rubik',sans-serif" aria-hidden="true">Aa</span>
+            <span>Rubik + Roboto Slab<small>Bulat &amp; mantap</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-font-option="sora">
+            <span class="font-sample" style="font-family:'Sora',sans-serif" aria-hidden="true">Aa</span>
+            <span>Sora + Libre Baskerville<small>Startup &amp; tegas</small></span>
+          </button>
+        </div>
+      </div>
+      <div class="palette-picker">
         <button class="palette-btn" id="paletteBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="paletteMenu" aria-label="Ganti palet warna" title="Ganti palet warna">
           <span class="palette-dots" aria-hidden="true"><i></i><i></i></span>
         </button>
         <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Pilih palet warna" hidden>
           <p class="palette-menu-label">Palet warna</p>
           <button type="button" role="menuitemradio" aria-checked="true" data-palette-option="warm">
-            <span class="swatch swatch-warm" aria-hidden="true"></span>
+            <span class="swatch" style="--s1:#ff5a1f;--s2:#f2ece1" aria-hidden="true"></span>
             <span>Oranye &amp; krem<small>Palet awal</small></span>
           </button>
           <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="navy">
-            <span class="swatch swatch-navy" aria-hidden="true"></span>
-            <span>Biru tua &amp; emas<small>Versi baru</small></span>
+            <span class="swatch" style="--s1:#10233c;--s2:#b0892f" aria-hidden="true"></span>
+            <span>Biru tua &amp; emas<small>Formal &amp; mewah</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="forest">
+            <span class="swatch" style="--s1:#12291f;--s2:#2f7d5a" aria-hidden="true"></span>
+            <span>Hijau pinus &amp; krem<small>Alami &amp; tenang</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="plum">
+            <span class="swatch" style="--s1:#2a1b33;--s2:#8b3a62" aria-hidden="true"></span>
+            <span>Plum &amp; rose<small>Kreatif &amp; halus</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="teal">
+            <span class="swatch" style="--s1:#0f2b2f;--s2:#0f766e" aria-hidden="true"></span>
+            <span>Teal &amp; mint<small>Segar &amp; bersih</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="slate">
+            <span class="swatch" style="--s1:#1f2933;--s2:#3f5b8b" aria-hidden="true"></span>
+            <span>Grafit &amp; baja<small>Netral &amp; tegas</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="burgundy">
+            <span class="swatch" style="--s1:#2b1216;--s2:#9b2226" aria-hidden="true"></span>
+            <span>Marun &amp; gading<small>Klasik &amp; berani</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="indigo">
+            <span class="swatch" style="--s1:#1b1f4b;--s2:#4f46e5" aria-hidden="true"></span>
+            <span>Indigo &amp; lavender<small>Modern &amp; digital</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="sage">
+            <span class="swatch" style="--s1:#24312a;--s2:#6b7f3a" aria-hidden="true"></span>
+            <span>Zaitun &amp; sage<small>Organik &amp; hangat</small></span>
+          </button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-palette-option="ocean">
+            <span class="swatch" style="--s1:#0b2a3f;--s2:#0e7490" aria-hidden="true"></span>
+            <span>Samudra &amp; biru es<small>Sejuk &amp; profesional</small></span>
           </button>
         </div>
       </div>

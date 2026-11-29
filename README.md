@@ -24,8 +24,14 @@ acuan saat dikonversi ke Laravel + Blade.
   gambar di kanan, tinggi 360 px, dengan panah, titik navigasi, autoplay (berhenti saat kursor di
   atasnya), dan swipe di layar sentuh. Gayanya ada di `promo.css` agar dipakai kedua halaman.
 - **Mode gelap** — tombol di navigasi, pilihan disimpan di `localStorage`.
-- **Dua palet warna** — Oranye & krem (default) dan Biru tua & emas. Tombol pemilih palet ada di
-  navigasi; pilihan berlaku di semua halaman dan diingat browser.
+- **10 palet warna** — Oranye & krem (default), Biru tua & emas, Hijau pinus, Plum & rose,
+  Teal & mint, Grafit & baja, Marun & gading, Indigo & lavender, Zaitun & sage, Samudra & biru es.
+  Tombol pemilih palet ada di navigasi; tiap palet punya versi terang dan gelap, berlaku di semua
+  halaman, dan diingat browser.
+- **10 pilihan font** — pasangan font populer dari Google Fonts: Jakarta + Instrument (default),
+  Poppins + Playfair, Inter + Lora, Montserrat + Merriweather, DM Sans + DM Serif,
+  Manrope + Fraunces, Outfit + Bitter, Space Grotesk, Rubik + Roboto Slab, Sora + Libre Baskerville.
+  Tombol "Aa" di navigasi membuka daftarnya; pilihan disimpan di `localStorage`.
 - **Katalog interaktif** — pencarian, filter kategori (bisa lebih dari satu), filter huruf awal,
   sortir harga. Semua filter aktif disimpan di URL sehingga tautannya bisa dibagikan, misalnya
   `produk.html?kategori=banner,stiker&q=banner&sort=harga-naik`.
@@ -50,8 +56,9 @@ styles.css                Gaya dasar + komponen bersama (nav, kartu, footer)
 pages.css                 Gaya khusus halaman produk/kategori/layanan/kontak/detail
 promo.css                 Gaya slider banner promo (dipakai beranda & halaman produk)
 theme.css                 Mode gelap
-palette.css               Palet biru tua & emas
-script.js                 Menu mobile, nav sticky, tahun footer, mode gelap, pemilih palet, form WA
+palette.css               Sistem 10 palet warna (token + penyesuaian komponen) dan gaya menunya
+fonts.css                 Sistem 10 pilihan font (--sans/--serif per pilihan)
+script.js                 Menu mobile, nav sticky, tahun footer, mode gelap, pemilih palet & font, form WA
 produk-data.js            Data 15 produk + 6 kategori (dipakai katalog & detail)
 produk.js                 Logika katalog (cari/filter/sortir) dan halaman detail (galeri media, popup, spesifikasi)
 keranjang.js              Keranjang pesanan + kirim daftar via WhatsApp
@@ -72,15 +79,20 @@ python3 -m http.server 3000
 
 ## Kustomisasi cepat
 
-- **Warna**: token di `:root` pada `styles.css` (`--ink`, `--paper`, `--accent`, `--cream`), palet
-  alternatif di `palette.css`.
+- **Warna**: token di `:root` pada `styles.css` (`--ink`, `--paper`, `--accent`, `--cream`); sembilan
+  palet tambahan di `palette.css`. Untuk menambah palet baru, salin satu blok token
+  `[data-palette="nama"]` beserta pasangan `[data-theme="dark"][data-palette="nama"]`, lalu tambahkan
+  satu tombol `data-palette-option="nama"` di setiap file HTML (menu palet di navigasi).
 - **Produk**: tambah/ubah objek di `PRODUK` pada `produk-data.js` (`id`, `nama`, `kategori`,
   `harga`, `satuan`, `spesifikasi`, `deskripsi`, `gambar`). Dua properti opsional untuk galeri media:
   `video` (satu file MP4, tampil paling depan) dan `galeri` (array path foto tambahan). Foto pertama
   selalu memakai `gambar`; foto kategori ikut ditambahkan otomatis bila berbeda.
 - **Kontak**: ganti nomor `6281234567890` (format WhatsApp internasional), email, dan alamat di
   semua file HTML.
-- **Font**: Plus Jakarta Sans + Instrument Serif dari Google Fonts (butuh koneksi internet).
+- **Font**: `fonts.css` berisi sepuluh pasangan font (`--sans` untuk teks, `--serif` untuk kata
+  miring di judul). Semua keluarga dimuat dari satu tautan Google Fonts di `<head>` setiap halaman,
+  jadi butuh koneksi internet. Untuk menambah pilihan, tambahkan blok `[data-font="nama"]`, tautan
+  keluarganya di Google Fonts, dan satu tombol `data-font-option="nama"` di menu "Aa".
 
 ## Catatan aset
 
@@ -96,4 +108,4 @@ Struktur halaman ini dipetakan langsung ke Blade:
 - `resources/views/pages/` — `home`, `produk/index`, `produk/show`, `kategori`, `layanan`, `kontak`
 - `produk-data.js` menjadi seeder `ProductSeeder` + `CategorySeeder`
 - Pencarian/filter/sortir dipindah ke query string dan diolah di controller (atau komponen Livewire)
-- Mode gelap & palet tetap di sisi klien (`localStorage` + atribut pada `<html>`)
+- Mode gelap, palet warna, dan pilihan font tetap di sisi klien (`localStorage` + atribut pada `<html>`)

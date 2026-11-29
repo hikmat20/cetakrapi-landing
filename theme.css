@@ -8,6 +8,8 @@ body {
   color-scheme: dark;
   --paper: #12100e;
   --cream: #1c1916;
+  /* Teks utama ikut dibalik supaya semua warna turunan --ink tetap terbaca */
+  --ink: #f3ede3;
   --ink-soft: #ded6c9;
   --muted: #a79e91;
   --line: rgba(244, 238, 228, 0.12);
@@ -110,7 +112,27 @@ body {
 [data-theme="dark"] .strip-list { color: rgba(244, 238, 228, 0.48); }
 
 [data-theme="dark"] .dark { background: #0d0b09; }
-[data-theme="dark"] .plan-pop { border-color: rgba(244, 238, 228, 0.3); color: #f3ede3; }
+
+/* Kartu promo paket: tetap gelap, sedikit lebih terang dari latar */
+[data-theme="dark"] .plan-pop {
+  background: #241f1a;
+  border-color: rgba(244, 238, 228, 0.3);
+  color: #f3ede3;
+}
+
+/* Chip kecil di atas foto hero */
+[data-theme="dark"] .float-tag { background: #f3ede3; color: #14120f; }
+
+/* Slide promo tengah selalu bertema gelap */
+[data-theme="dark"] .promo-b { background: #0d0b09; color: #f3ede3; }
+[data-theme="dark"] .promo-b h2 { color: #f3ede3; }
+
+/* Tombol garis di atas blok CTA oranye butuh teks gelap */
+[data-theme="dark"] .cta .btn-outline-ink {
+  border-color: rgba(20, 18, 15, 0.55);
+  color: #14120f;
+}
+[data-theme="dark"] .cta .btn-outline-ink:hover { background: #14120f; color: #f3ede3; }
 [data-theme="dark"] .plan-pop .plan-note,
 [data-theme="dark"] .plan-pop .plan-price em { color: rgba(244, 238, 228, 0.62); }
 
