@@ -456,5 +456,167 @@ window.PRODUK = [
       'Pengerjaan': '2 hari kerja'
     },
     unggulan: ['Nama berbeda per lembar', 'Aksen hot print emas', 'Penomoran otomatis']
+  },
+  {
+    id: 'kartu-nama-spot-uv',
+    nama: 'Kartu Nama Spot UV',
+    kategori: 'kartu-nama',
+    harga: 135000,
+    satuan: 'per 100 pcs',
+    minOrder: '1 box (100 pcs)',
+    produksi: '2 hari kerja',
+    gambar: 'assets/produk-kartu-nama-spot-uv.jpg',
+    alt: 'Tumpukan kartu nama hitam doff dengan motif spot UV mengilap di atas kertas krem',
+    badge: 'Baru',
+    ringkas: 'Kartu nama hitam doff dengan aksen spot UV mengilap yang hanya terlihat saat kena cahaya.',
+    deskripsi: [
+      'Spot UV memberi efek dua permukaan dalam satu kartu: sebagian area tetap doff dan lembut, sementara logo atau motif tertentu dicetak mengilap. Efeknya halus, tidak norak, dan paling terlihat saat kartu dimiringkan ke arah cahaya.',
+      'Kami menggunakan art carton 400 gsm dengan laminasi doff sebagai dasar, lalu menambahkan spot UV di area yang Anda tentukan. Cocok untuk brand yang ingin terlihat premium tanpa harus memakai hot print emas.',
+      'Kirim file dengan layer spot UV terpisah (biasanya 100% black di layer khusus) supaya area mengilapnya presisi. Kalau belum ada, tim kami bisa membuatkan layer tersebut dari logo Anda.'
+    ],
+    spesifikasi: {
+      'Bahan': 'Art carton 400 gsm, laminasi doff',
+      'Ukuran': '9 × 5,4 cm atau custom',
+      'Cetak': 'Full color dua sisi + spot UV',
+      'Finishing': 'Laminasi doff, spot UV, tepi warna opsional',
+      'Jumlah': '100 pcs per box, kelipatan 100',
+      'Pengerjaan': '2 hari kerja setelah proof disetujui'
+    },
+    unggulan: ['Efek mengilap hanya di area logo', 'Permukaan doff anti sidik jari', 'Layer spot UV dibantu tim kami']
+  },
+  {
+    id: 'menu-lipat-a4',
+    nama: 'Menu Restoran Lipat A4',
+    kategori: 'brosur',
+    harga: 12000,
+    satuan: 'per pcs',
+    minOrder: '20 pcs',
+    produksi: '2–3 hari kerja',
+    gambar: 'assets/produk-menu-lipat-a4.jpg',
+    alt: 'Menu restoran lipat A4 berdiri di atas meja kayu dengan blok warna krem dan terakota',
+    badge: 'Baru',
+    ringkas: 'Menu lipat A4 yang dilaminasi supaya tahan cipratan dan sering dipegang tamu.',
+    deskripsi: [
+      'Menu yang rapi membuat tamu lebih cepat memutuskan. Format lipat A4 memberi empat panel: dua untuk daftar menu, satu untuk promo, dan satu untuk cerita singkat dapur atau brand Anda.',
+      'Kami cetak di art carton 260 gsm lalu laminasi doff atau glossy di kedua sisi, jadi permukaannya bisa dilap saat terkena tumpahan. Lipatan diberi skor agar tidak retak walau dibuka-tutup setiap hari.',
+      'Butuh menu yang harganya sering berubah? Pilih opsi tanpa laminasi pada panel harga supaya bisa ditulis ulang, atau pesan sisipan terpisah yang mudah diganti.'
+    ],
+    spesifikasi: {
+      'Bahan': 'Art carton 260 gsm',
+      'Ukuran': 'A4 dilipat dua menjadi A5 (14,8 × 21 cm)',
+      'Cetak': 'Full color dua sisi',
+      'Finishing': 'Laminasi doff / glossy, skor lipatan',
+      'Jumlah': 'Mulai 20 pcs',
+      'Pengerjaan': '2–3 hari kerja'
+    },
+    unggulan: ['Tahan cipratan setelah laminasi', 'Lipatan tidak mudah retak', 'Empat panel untuk menu & promo']
+  },
+  {
+    id: 'stiker-hologram',
+    nama: 'Stiker Hologram Premium',
+    kategori: 'stiker',
+    harga: 65000,
+    satuan: 'per 25 pcs',
+    minOrder: '25 pcs',
+    produksi: '2 hari kerja',
+    gambar: 'assets/produk-stiker-hologram.jpg',
+    alt: 'Stiker bulat hologram dengan pantulan warna pelangi di atas kertas krem',
+    badge: 'Baru',
+    ringkas: 'Stiker hologram untuk segel produk, label edisi terbatas, dan pengaman keaslian.',
+    deskripsi: [
+      'Stiker hologram memantulkan warna pelangi saat terkena cahaya, sehingga sulit ditiru dan mudah dikenali pembeli. Sering dipakai sebagai segel kemasan, label edisi terbatas, atau penanda produk asli.',
+      'Bahan vinyl hologram tersedia dalam beberapa motif: rainbow, glitter halus, dan pattern garis. Cetakan di atasnya tetap tajam, jadi logo dan teks kecil masih terbaca jelas di antara pantulan warna.',
+      'Untuk segel kemasan, kami sarankan stiker bulat 3–4 cm dengan belahan di tengah (perforasi) supaya dus terlihat pernah dibuka. Kirim file dengan area cetak yang tidak menutupi seluruh permukaan hologram.'
+    ],
+    spesifikasi: {
+      'Bahan': 'Vinyl hologram rainbow / glitter',
+      'Ukuran': 'Bulat 3–5 cm atau custom',
+      'Cetak': 'Full color di atas bahan hologram',
+      'Finishing': 'Die cut, perforasi segel opsional',
+      'Jumlah': 'Mulai 25 pcs',
+      'Pengerjaan': '2 hari kerja'
+    },
+    unggulan: ['Sulit ditiru untuk segel produk', 'Tiga pilihan motif hologram', 'Bisa dengan perforasi segel']
+  },
+  {
+    id: 'rigid-box',
+    nama: 'Rigid Box Premium',
+    kategori: 'kemasan',
+    harga: 28000,
+    satuan: 'per pcs',
+    minOrder: '50 pcs',
+    produksi: '7–9 hari kerja',
+    gambar: 'assets/produk-rigid-box.jpg',
+    alt: 'Rigid box krem dengan pita satin terakota dan tutup sedikit terbuka di atas meja beton',
+    badge: 'Premium',
+    ringkas: 'Kotak kaku untuk hampers, produk skincare, dan kemasan hadiah yang ingin terasa mewah.',
+    deskripsi: [
+      'Rigid box adalah kotak yang tidak bisa dilipat karena memakai karton tebal berlapis. Bentuknya tetap kokoh, sudutnya rapi, dan saat tutupnya dibuka terasa ada bobot — kesan yang tidak didapat dari dus lipat biasa.',
+      'Kami membuat pola khusus sesuai ukuran produk, lalu melapisi permukaan dengan kertas art paper cetak atau kain. Bagian dalam bisa diberi bantalan EVA, kertas sutra, atau slot sesuai bentuk produk.',
+      'Karena dibuat per pola, waktu produksinya lebih panjang. Kami selalu membuat sampel polos lebih dulu untuk memastikan ukuran dan mekanisme tutupnya pas sebelum cetak massal.'
+    ],
+    spesifikasi: {
+      'Bahan': 'Grey board 1200 gsm, lapisan art paper / kain',
+      'Ukuran': 'Custom sesuai produk',
+      'Cetak': 'Full color pada lapisan luar',
+      'Finishing': 'Hot print, emboss, pita satin, bantalan EVA',
+      'Jumlah': 'Mulai 50 pcs',
+      'Pengerjaan': '7–9 hari kerja'
+    },
+    unggulan: ['Kokoh dan tidak mudah penyok', 'Pola dibuat sesuai produk', 'Interior bisa custom']
+  },
+  {
+    id: 'x-banner',
+    nama: 'X-Banner 60 × 160',
+    kategori: 'banner',
+    harga: 175000,
+    satuan: 'per pcs',
+    minOrder: '1 pcs',
+    produksi: '1–2 hari kerja',
+    gambar: 'assets/produk-x-banner.jpg',
+    alt: 'X-banner berdiri dengan panel krem kosong di studio dengan lantai beige',
+    badge: 'Baru',
+    ringkas: 'Banner ringan dengan rangka X yang bisa dilipat, pilihan hemat untuk promo di depan toko.',
+    deskripsi: [
+      'X-banner memakai rangka berbentuk huruf X yang dilipat jadi satu batang pendek, jadi mudah disimpan di mobil atau gudang. Pemasangannya cepat: pasang rangka, tarik panel, kaitkan di keempat sudut.',
+      'Panel memakai vinyl atau albatros dengan cetak full color. Karena tidak memakai rangka gulung, bobotnya lebih ringan dan harganya lebih ramah dibanding roll-up banner.',
+      'Cocok untuk promo mingguan di depan toko, pameran sekolah, atau backdrop foto produk. Untuk pemakaian outdoor, tambahkan pemberat di kaki rangka agar tidak jatuh saat angin.'
+    ],
+    spesifikasi: {
+      'Bahan': 'Vinyl / albatros 240 gsm + rangka X aluminium',
+      'Ukuran': '60 × 160 cm',
+      'Cetak': 'Full color resolusi tinggi',
+      'Finishing': 'Rangka X lipat, mata ayam di empat sudut',
+      'Jumlah': '1 pcs',
+      'Pengerjaan': '1–2 hari kerja'
+    },
+    unggulan: ['Rangka lipat mudah dibawa', 'Lebih hemat dari roll-up', 'Siap dipakai tanpa alat']
+  },
+  {
+    id: 'name-tag-acara',
+    nama: 'Name Tag & ID Card Acara',
+    kategori: 'undangan',
+    harga: 12500,
+    satuan: 'per pcs',
+    minOrder: '25 pcs',
+    produksi: '2–3 hari kerja',
+    gambar: 'assets/produk-name-tag.jpg',
+    alt: 'Name tag krem dengan tali lanyard terakota dan holder akrilik di atas meja kayu',
+    badge: 'Baru',
+    ringkas: 'Name tag dan ID card acara dengan nama berbeda per orang, plus holder dan lanyard.',
+    deskripsi: [
+      'Name tag membantu tamu, panitia, dan pembicara saling mengenal tanpa canggung. Kami cetak nama berbeda di setiap kartu dari daftar yang Anda kirim, lengkap dengan jabatan atau asal instansi.',
+      'Kartu memakai art carton 260 gsm dengan lubang slot di atas, siap dimasukkan ke holder plastik atau akrilik. Lanyard tersedia dalam beberapa warna, termasuk terakota dan hitam yang netral untuk acara formal.',
+      'Untuk acara dengan banyak sesi, kami bisa mencetak warna berbeda per kategori peserta — misalnya biru untuk panitia dan krem untuk tamu — supaya mudah dikenali di lokasi.'
+    ],
+    spesifikasi: {
+      'Bahan': 'Art carton 260 gsm, holder plastik / akrilik',
+      'Ukuran': 'Kartu 9 × 5,4 cm',
+      'Cetak': 'Full color satu sisi (dua sisi opsional)',
+      'Finishing': 'Lubang slot, lanyard, holder',
+      'Jumlah': 'Mulai 25 pcs',
+      'Pengerjaan': '2–3 hari kerja'
+    },
+    unggulan: ['Nama berbeda per peserta', 'Warna lanyard bisa dipilih', 'Bisa beda warna per kategori tamu']
   }
 ];

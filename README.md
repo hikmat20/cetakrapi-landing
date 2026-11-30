@@ -12,7 +12,7 @@ acuan saat dikonversi ke Laravel + Blade.
 | File | Isi |
 | --- | --- |
 | `index.html` | Landing page utama: slider promo, hero, layanan, paket harga, portofolio, proses, testimoni, FAQ, CTA |
-| `produk.html` | Katalog 15 produk dengan pencarian nama, filter kategori, dan sortir harga |
+| `produk.html` | Katalog 21 produk dengan pencarian nama, filter kategori, dan sortir harga |
 | `detail-produk.html` | Detail produk: galeri video + beberapa foto dengan popup media, deskripsi, tabel spesifikasi, keunggulan, produk terkait |
 | `kategori.html` | Enam kategori produk dengan jumlah item |
 | `layanan.html` | Enam layanan versi panjang (cocok untuk, bahan & finishing, harga mulai) |
@@ -87,7 +87,7 @@ theme.css                 Mode gelap
 palette.css               Sistem 10 palet warna (token + penyesuaian komponen) dan gaya menunya
 fonts.css                 Sistem 10 pilihan font (--sans/--serif per pilihan)
 script.js                 Menu mobile, nav sticky, tahun footer, mode gelap, pemilih palet & font, form WA
-produk-data.js            Data 15 produk + 6 kategori (dipakai katalog & detail)
+produk-data.js            Data 21 produk + 6 kategori (dipakai katalog & detail)
 produk.js                 Logika katalog (cari/filter/sortir) dan halaman detail (galeri media, popup, spesifikasi)
 keranjang.js              Keranjang pesanan + tombol checkout / kirim daftar via WhatsApp
 pesanan.js                Alur pesanan: checkout, pembayaran, lacak, riwayat (data di localStorage)
