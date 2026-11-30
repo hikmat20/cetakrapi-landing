@@ -773,6 +773,19 @@
       '</li>';
   };
 
+  const kelompokRiwayat = function (pesanan) {
+    if ((pesanan.tahap || 0) >= 4) return 'selesai';
+    if ((pesanan.tahap || 0) === 0 && pesanan.status !== 'menunggu-verifikasi') return 'belum-bayar';
+    return 'diproses';
+  };
+
+  const FILTER_RIWAYAT = [
+    { id: 'semua', label: 'Semua' },
+    { id: 'belum-bayar', label: 'Belum dibayar' },
+    { id: 'diproses', label: 'Sedang diproses' },
+    { id: 'selesai', label: 'Selesai' }
+  ];
+
   const initRiwayat = function () {
     const isi = document.getElementById('riwayatIsi');
     const ringkas = document.getElementById('riwayatRingkas');
@@ -804,12 +817,76 @@
         '<div class="ord-riw-stat"><span>Total belanja</span><strong>' + rupiah(total) + '</strong><small>semua pesanan</small></div>';
     }
 
+    let filterAktif = 'semua';
+
+    const jumlahKelompok = function (id) {
+      if (id === 'semua') return semua.length;
+      return semua.filter(function (p) { return kelompokRiwayat(p) === id; }).length;
+    };
+
+    const tombolFilter = function (item) {
+      return '<button class="ord-riw-chip" type="button" data-filter="' + item.id + '" aria-pressed="' +
+        (filterAktif === item.id ? 'true' : 'false') + '">' +
+        esc(item.label) + ' <span>' + jumlahKelompok(item.id) + '</span>' +
+      '</button>';
+    };
+
+    const daftarFilter = function () {
+      return filterAktif === 'semua'
+        ? semua
+        : semua.filter(function (p) { return kelompokRiwayat(p) === filterAktif; });
+    };
+
     isi.innerHTML =
+      '<div class="ord-riw-filter" role="group" aria-label="Filter riwayat pesanan">' +
+        FILTER_RIWAYAT.map(tombolFilter).join('') +
+      '</div>' +
       '<div class="ord-riw-head">' +
-        '<h2>' + semua.length + ' pesanan</h2>' +
+        '<h2 id="riwayatJudul">' + semua.length + ' pesanan</h2>' +
         '<p class="ord-kecil">Diurutkan dari yang terbaru. Data tersimpan di browser perangkat ini, jadi tetap ada selama data situs tidak dihapus.</p>' +
       '</div>' +
-      '<ul class="ord-riw-list">' + semua.map(kartuRiwayat).join('') + '</ul>';
+      '<div id="riwayatDaftar"></div>';
+
+    const judul = document.getElementById('riwayatJudul');
+    const wadah = document.getElementById('riwayatDaftar');
+    const barFilter = isi.querySelector('.ord-riw-filter');
+
+    const gambarDaftar = function () {
+      const daftar = daftarFilter();
+      judul.textContent = daftar.length + ' pesanan';
+
+      if (!daftar.length) {
+        wadah.innerHTML =
+          '<div class="ord-panel ord-kosong">' +
+            '<h2>Tidak ada pesanan di filter ini</h2>' +
+            '<p>Belum ada pesanan dengan status ini di perangkat Anda. Coba lihat semua pesanan atau mulai pesanan baru.</p>' +
+            '<div class="ord-aksi">' +
+              '<button class="btn btn-ghost" type="button" data-filter="semua">Lihat semua pesanan</button>' +
+              '<a class="btn btn-accent" href="produk.html">Lihat produk</a>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      wadah.innerHTML = '<ul class="ord-riw-list">' + daftar.map(kartuRiwayat).join('') + '</ul>';
+    };
+
+    const terapkanFilter = function (id) {
+      filterAktif = id;
+      barFilter.querySelectorAll('[data-filter]').forEach(function (tombol) {
+        tombol.setAttribute('aria-pressed', tombol.dataset.filter === id ? 'true' : 'false');
+      });
+      gambarDaftar();
+    };
+
+    isi.addEventListener('click', function (event) {
+      const tombol = event.target.closest('[data-filter]');
+      if (!tombol) return;
+      terapkanFilter(tombol.dataset.filter);
+      judul.scrollIntoView({ block: 'nearest' });
+    });
+
+    gambarDaftar();
   };
 
   /* ---------- mulai ---------- */

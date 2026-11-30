@@ -58,7 +58,8 @@ acuan saat dikonversi ke Laravel + Blade.
 - **Riwayat pesanan** — halaman `riwayat.html` menampilkan semua pesanan yang tersimpan di perangkat,
   diurutkan dari yang terbaru, lengkap dengan ringkasan jumlah pesanan, pesanan berjalan, total
   belanja, thumbnail produk, status, dan tombol "Bayar sekarang" (bila belum dibayar) atau
-  "Lacak pesanan". Tautannya ada di halaman lacak, pembayaran, dan footer.
+  "Lacak pesanan". Ada filter **Semua**, **Belum dibayar**, **Sedang diproses**, dan **Selesai** dengan
+  jumlah pesanan per filter. Tautannya ada di halaman lacak, pembayaran, dan footer.
 - **Galeri media di detail produk** — setiap produk bisa punya satu video dan beberapa foto. Video
   selalu ditampilkan lebih dulu dan diputar otomatis tanpa suara (mute, loop), lalu foto. Klik media
   mana pun untuk membuka popup ukuran besar; di dalam popup ada tombol sebelumnya/berikutnya,
