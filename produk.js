@@ -48,6 +48,7 @@
 
     let state = {
       kategori: bacaKategori(),
+      baru: params.get('baru') === '1',
       sort: params.get('sort') || 'nama-az',
       cari: params.get('q') || ''
     };
@@ -62,6 +63,10 @@
       if (state.kategori.length) {
         items = items.filter(function (p) { return state.kategori.indexOf(p.kategori) !== -1; });
       }
+      if (state.baru) {
+        items = items.filter(function (p) { return p.baru; });
+      }
+
       const kata = state.cari.trim().toLowerCase();
       if (kata) {
         items = items.filter(function (p) {
@@ -106,6 +111,7 @@
         countEl.innerHTML = 'Menampilkan <strong>' + items.length + '</strong> dari ' +
           window.PRODUK.length + ' produk' +
           (state.kategori.length ? ' · kategori <strong>' + state.kategori.map(kategoriNama).join(' · ') + '</strong>' : '') +
+          (state.baru ? ' · <strong>produk baru</strong>' : '') +
           (kata ? ' · pencarian <strong>“' + esc(state.cari.trim()) + '”</strong>' : '');
       }
 
@@ -129,6 +135,9 @@
 
       if (sortEl) sortEl.value = state.sort;
 
+      const baruBtn = document.getElementById('filterBaru');
+      if (baruBtn) baruBtn.setAttribute('aria-pressed', String(state.baru));
+
       sinkronURL();
     };
 
@@ -136,6 +145,7 @@
     const sinkronURL = function () {
       const p = new URLSearchParams();
       if (state.kategori.length) p.set('kategori', state.kategori.join(','));
+      if (state.baru) p.set('baru', '1');
       if (state.cari.trim()) p.set('q', state.cari.trim());
       if (state.sort !== 'nama-az') p.set('sort', state.sort);
 
@@ -162,6 +172,14 @@
         render();
       });
     });
+
+    const baruBtn = document.getElementById('filterBaru');
+    if (baruBtn) {
+      baruBtn.addEventListener('click', function () {
+        state.baru = !state.baru;
+        render();
+      });
+    }
 
     if (sortEl) {
       sortEl.addEventListener('change', function () {
@@ -212,12 +230,17 @@
     const resetBtn = document.getElementById('resetFilter');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        state = { kategori: [], sort: 'nama-az', cari: '' };
+        state = { kategori: [], baru: false, sort: 'nama-az', cari: '' };
         if (searchEl) searchEl.value = '';
         if (sortEl) sortEl.value = 'nama-az';
         syncClear();
         render();
       });
+    }
+
+    const jumlahBaru = document.getElementById('jumlahBaru');
+    if (jumlahBaru) {
+      jumlahBaru.textContent = window.PRODUK.filter(function (p) { return p.baru; }).length;
     }
 
     render();

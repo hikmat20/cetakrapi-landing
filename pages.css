@@ -154,6 +154,36 @@
   color: var(--paper);
 }
 
+/* Chip filter "Produk baru" dengan jumlah produk, dipisah dari chip kategori. */
+.toolbar-sep {
+  width: 1px;
+  height: 24px;
+  flex: none;
+  background: var(--line-strong);
+}
+.chip.chip-baru {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.chip-num {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+.chip[aria-pressed="true"] .chip-num {
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+}
+
 .sort-wrap {
   display: flex;
   align-items: center;
@@ -197,12 +227,8 @@
   .toolbar-row-urutkan .sort-wrap label { display: none; }
 }
 
+/* Satu kalimat biasa; dulu flex membuat tiap <strong> jadi kolom terpisah. */
 .catalog-count {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
   font-size: 13.5px;
   color: var(--muted);
   margin-bottom: 20px;
@@ -773,6 +799,8 @@
   .toolbar { padding: 18px 16px; gap: 16px; border-radius: 18px; }
   .chips { gap: 7px; }
   .chip { padding: 8px 13px; font-size: 13px; }
+  /* Garis pemisah tidak berguna saat chip sudah turun baris. */
+  .toolbar-sep { display: none; }
   .sort-wrap { flex-wrap: wrap; gap: 8px; }
   .sort-wrap .select { flex: 1 1 150px; min-width: 0; }
   .product-grid { grid-template-columns: 1fr; }

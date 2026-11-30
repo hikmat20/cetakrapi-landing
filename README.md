@@ -36,9 +36,10 @@ acuan saat dikonversi ke Laravel + Blade.
   Poppins + Playfair, Inter + Lora, Montserrat + Merriweather, DM Sans + DM Serif,
   Manrope + Fraunces, Outfit + Bitter, Space Grotesk, Rubik + Roboto Slab, Sora + Libre Baskerville.
   Tombol "Aa" di navigasi membuka daftarnya; pilihan disimpan di `localStorage`.
-- **Katalog interaktif** — pencarian, filter kategori (bisa lebih dari satu), dan sortir harga.
-  Semua filter aktif disimpan di URL sehingga tautannya bisa dibagikan, misalnya
-  `produk.html?kategori=banner,stiker&q=banner&sort=harga-naik`.
+- **Katalog interaktif** — pencarian, filter kategori (bisa lebih dari satu), chip **Produk baru**
+  (menampilkan produk yang ditandai `baru: true`), dan sortir harga. Semua filter aktif disimpan di
+  URL sehingga tautannya bisa dibagikan, misalnya
+  `produk.html?kategori=banner,stiker&q=banner&sort=harga-naik` atau `produk.html?baru=1`.
 - **Produk terbaru di beranda** — tiga produk yang ditandai `baru: true` di `produk-data.js`
   tampil otomatis di bagian "Produk terbaru", lengkap dengan foto, harga, dan tautan detail.
 - **Keranjang sederhana** — tambah beberapa produk dari katalog atau halaman detail, atur jumlah,
