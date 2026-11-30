@@ -77,6 +77,7 @@
       '<div>' +
         '<p class="cart-kicker">Keranjang</p>' +
         '<h2>Daftar pesanan</h2>' +
+        '<p class="cart-sub" id="cartSub">Belum ada produk</p>' +
       '</div>' +
       '<button class="cart-close" id="cartClose" type="button" aria-label="Tutup keranjang">&times;</button>' +
     '</header>' +
@@ -85,8 +86,10 @@
       '<div class="cart-total"><span>Estimasi total</span><strong id="cartTotal">Rp 0</strong></div>' +
       '<p class="cart-note">Harga akhir dikonfirmasi admin setelah bahan, jumlah, dan ongkir dicek.</p>' +
       '<a class="btn btn-accent btn-block" id="cartCheckout" href="checkout.html">Lanjut ke checkout</a>' +
-      '<a class="cart-wa" id="cartWa" href="#">atau kirim daftar via WhatsApp</a>' +
-      '<button class="cart-clear" id="cartClear" type="button">Kosongkan keranjang</button>' +
+      '<div class="cart-foot-links">' +
+        '<a class="cart-wa" id="cartWa" href="#">atau kirim daftar via WhatsApp</a>' +
+        '<button class="cart-clear" id="cartClear" type="button">Kosongkan keranjang</button>' +
+      '</div>' +
     '</footer>';
 
   const toast = document.createElement('div');
@@ -103,6 +106,8 @@
   const checkoutEl = panel.querySelector('#cartCheckout');
   const clearEl = panel.querySelector('#cartClear');
   const closeEl = panel.querySelector('#cartClose');
+  const subEl = panel.querySelector('#cartSub');
+  const footEl = panel.querySelector('.cart-foot');
 
   /* ---------- data turunan ---------- */
 
@@ -140,6 +145,10 @@
   const render = function () {
     const items = daftar();
     const jumlah = jumlahUnit();
+
+    subEl.textContent = items.length
+      ? items.length + ' produk · ' + jumlah + ' item'
+      : 'Belum ada produk';
 
     btnCount.textContent = String(jumlah);
     btnCount.hidden = jumlah === 0;
@@ -195,6 +204,7 @@
     }
 
     clearEl.hidden = items.length === 0;
+    footEl.hidden = items.length === 0;
   };
 
   /* ---------- buka / tutup ---------- */
