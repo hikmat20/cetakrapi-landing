@@ -626,3 +626,9 @@ window.PRODUK = [
     unggulan: ['Nama berbeda per peserta', 'Warna lanyard bisa dipilih', 'Bisa beda warna per kategori tamu']
   }
 ];
+
+// Produk bertanda baru selalu memakai label badge "Baru" agar penandanya konsisten
+// di katalog, produk terkait, dan bagian "Produk terbaru" di beranda.
+window.PRODUK.forEach(function (p) {
+  if (p.baru) p.badge = 'Baru';
+});
