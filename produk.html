@@ -241,7 +241,7 @@
     <div class="wrap">
 
       <div class="toolbar">
-        <div class="toolbar-row">
+        <div class="toolbar-row toolbar-row-cari">
           <span class="toolbar-label">Cari</span>
           <div class="search">
             <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -250,7 +250,7 @@
           </div>
         </div>
 
-        <div class="toolbar-row">
+        <div class="toolbar-row toolbar-row-kategori">
           <span class="toolbar-label">Kategori</span>
           <span class="toolbar-hint">bisa pilih lebih dari satu</span>
           <div class="chips" role="group" aria-label="Filter kategori, bisa pilih lebih dari satu">
@@ -264,11 +264,11 @@
           </div>
         </div>
 
-        <div class="toolbar-row">
+        <div class="toolbar-row toolbar-row-urutkan">
           <span class="toolbar-label">Urutkan</span>
           <div class="sort-wrap">
             <label for="sortSelect">Urutkan produk</label>
-            <select class="select" id="sortSelect">
+            <select class="select" id="sortSelect" aria-label="Urutkan produk">
               <option value="nama-az">Nama A–Z</option>
               <option value="harga-naik">Harga terendah</option>
               <option value="harga-turun">Harga tertinggi</option>
