@@ -1454,4 +1454,12 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   }
   .cart-wa { text-align: center; }
   .cart-clear { text-align: center; }
+
+  /* Tombol tools dan nama merek diperkecil sedikit supaya nav tidak melebihi lebar layar. */
+  .nav-tools { gap: 5px; }
+  .theme-toggle, .palette-btn, .cart-btn, .nav-toggle {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name { font-size: 18px; }
 }

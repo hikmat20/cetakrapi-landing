@@ -1,4 +1,4 @@
-// CetakRapi — katalog produk (filter alfabet, kategori, sortir harga) & halaman detail produk.
+// CetakRapi — katalog produk (pencarian, filter kategori, sortir harga) & halaman detail produk.
 
 (function () {
   const rupiah = new Intl.NumberFormat('id-ID', {
@@ -48,45 +48,13 @@
 
     let state = {
       kategori: bacaKategori(),
-      huruf: params.get('huruf') || 'semua',
       sort: params.get('sort') || 'nama-az',
       cari: params.get('q') || ''
     };
 
     const countEl = document.getElementById('catalogCount');
     const emptyEl = document.getElementById('emptyState');
-    const alphaEl = document.getElementById('alphaFilter');
     const sortEl = document.getElementById('sortSelect');
-
-    const daftarHuruf = function () {
-      const set = new Set();
-      window.PRODUK.forEach(function (p) {
-        set.add(p.nama.trim().charAt(0).toUpperCase());
-      });
-      return set;
-    };
-
-    const hurufTersedia = daftarHuruf();
-
-    const renderAlpha = function () {
-      if (!alphaEl) return;
-      let html = '<button type="button" class="alpha-all" data-huruf="semua" aria-pressed="' +
-        (state.huruf === 'semua') + '">Semua</button>';
-
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (h) {
-        html += '<button type="button" data-huruf="' + h + '" aria-pressed="' + (state.huruf === h) + '"' +
-          (hurufTersedia.has(h) ? '' : ' disabled') + '>' + h + '</button>';
-      });
-
-      alphaEl.innerHTML = html;
-      alphaEl.querySelectorAll('button').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.huruf = btn.dataset.huruf;
-          renderAlpha();
-          render();
-        });
-      });
-    };
 
     const render = function () {
       let items = window.PRODUK.slice();
@@ -94,12 +62,6 @@
       if (state.kategori.length) {
         items = items.filter(function (p) { return state.kategori.indexOf(p.kategori) !== -1; });
       }
-      if (state.huruf !== 'semua') {
-        items = items.filter(function (p) {
-          return p.nama.trim().charAt(0).toUpperCase() === state.huruf;
-        });
-      }
-
       const kata = state.cari.trim().toLowerCase();
       if (kata) {
         items = items.filter(function (p) {
@@ -144,7 +106,6 @@
         countEl.innerHTML = 'Menampilkan <strong>' + items.length + '</strong> dari ' +
           window.PRODUK.length + ' produk' +
           (state.kategori.length ? ' · kategori <strong>' + state.kategori.map(kategoriNama).join(' · ') + '</strong>' : '') +
-          (state.huruf !== 'semua' ? ' · awalan <strong>' + state.huruf + '</strong>' : '') +
           (kata ? ' · pencarian <strong>“' + esc(state.cari.trim()) + '”</strong>' : '');
       }
 
@@ -175,7 +136,6 @@
     const sinkronURL = function () {
       const p = new URLSearchParams();
       if (state.kategori.length) p.set('kategori', state.kategori.join(','));
-      if (state.huruf !== 'semua') p.set('huruf', state.huruf);
       if (state.cari.trim()) p.set('q', state.cari.trim());
       if (state.sort !== 'nama-az') p.set('sort', state.sort);
 
@@ -210,7 +170,7 @@
       });
     }
 
-    /* Kolom pencarian: digabung dengan filter kategori, huruf, dan sortir. */
+    /* Kolom pencarian: digabung dengan filter kategori dan sortir. */
     const searchEl = document.getElementById('searchInput');
     const clearEl = document.getElementById('clearSearch');
 
@@ -224,11 +184,6 @@
 
       searchEl.addEventListener('input', function () {
         state.cari = searchEl.value;
-        // Filter huruf dilepas supaya hasil pencarian tidak tersaring ganda tanpa disadari.
-        if (state.cari.trim() && state.huruf !== 'semua') {
-          state.huruf = 'semua';
-          renderAlpha();
-        }
         syncClear();
         render();
       });
@@ -257,16 +212,14 @@
     const resetBtn = document.getElementById('resetFilter');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        state = { kategori: [], huruf: 'semua', sort: 'nama-az', cari: '' };
+        state = { kategori: [], sort: 'nama-az', cari: '' };
         if (searchEl) searchEl.value = '';
         if (sortEl) sortEl.value = 'nama-az';
         syncClear();
-        renderAlpha();
         render();
       });
     }
 
-    renderAlpha();
     render();
   }
 

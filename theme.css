@@ -84,22 +84,16 @@ body {
 [data-theme="dark"] .spec-card,
 [data-theme="dark"] .contact-panel,
 [data-theme="dark"] .map-card,
-[data-theme="dark"] .alpha button,
-[data-theme="dark"] .search,
-[data-theme="dark"] .select {
+[data-theme="dark"] .search {
   background: #1b1815;
 }
+
+/* Warna latar dipisah dari shorthand agar panah select tidak ikut ter-reset. */
+[data-theme="dark"] .select { background-color: #1b1815; }
 
 [data-theme="dark"] .search input { color: #f3ede3; }
 [data-theme="dark"] .search-clear { background: #2a2621; color: #ded6c9; }
 [data-theme="dark"] .search-clear:hover { background: rgba(244, 238, 228, 0.16); }
-
-[data-theme="dark"] .alpha button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-[data-theme="dark"] .alpha button:disabled { background: transparent; }
 
 [data-theme="dark"] .chip[aria-pressed="true"] {
   background: #f3ede3;

@@ -12,7 +12,7 @@ acuan saat dikonversi ke Laravel + Blade.
 | File | Isi |
 | --- | --- |
 | `index.html` | Landing page utama: slider promo, hero, layanan, paket harga, portofolio, proses, testimoni, FAQ, CTA |
-| `produk.html` | Katalog 15 produk dengan pencarian nama, filter kategori, filter alfabet A–Z, dan sortir harga |
+| `produk.html` | Katalog 15 produk dengan pencarian nama, filter kategori, dan sortir harga |
 | `detail-produk.html` | Detail produk: galeri video + beberapa foto dengan popup media, deskripsi, tabel spesifikasi, keunggulan, produk terkait |
 | `kategori.html` | Enam kategori produk dengan jumlah item |
 | `layanan.html` | Enam layanan versi panjang (cocok untuk, bahan & finishing, harga mulai) |
@@ -36,8 +36,8 @@ acuan saat dikonversi ke Laravel + Blade.
   Poppins + Playfair, Inter + Lora, Montserrat + Merriweather, DM Sans + DM Serif,
   Manrope + Fraunces, Outfit + Bitter, Space Grotesk, Rubik + Roboto Slab, Sora + Libre Baskerville.
   Tombol "Aa" di navigasi membuka daftarnya; pilihan disimpan di `localStorage`.
-- **Katalog interaktif** — pencarian, filter kategori (bisa lebih dari satu), filter huruf awal,
-  sortir harga. Semua filter aktif disimpan di URL sehingga tautannya bisa dibagikan, misalnya
+- **Katalog interaktif** — pencarian, filter kategori (bisa lebih dari satu), dan sortir harga.
+  Semua filter aktif disimpan di URL sehingga tautannya bisa dibagikan, misalnya
   `produk.html?kategori=banner,stiker&q=banner&sort=harga-naik`.
 - **Keranjang sederhana** — tambah beberapa produk dari katalog atau halaman detail, atur jumlah,
   lalu lanjut ke checkout atau kirim daftar pesanan lewat WhatsApp. Disimpan di `localStorage`.

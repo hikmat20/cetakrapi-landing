@@ -369,7 +369,6 @@
 [data-palette] .plan-badge,
 [data-palette] .add-btn.is-added,
 [data-palette] .cart-count,
-[data-palette] .alpha button[aria-pressed="true"],
 [data-palette] .chip[aria-pressed="true"] { color: var(--accent-ink); }
 
 [data-palette] .btn-accent {
@@ -504,9 +503,8 @@
 [data-theme="dark"][data-palette] .spec-card,
 [data-theme="dark"][data-palette] .contact-panel,
 [data-theme="dark"][data-palette] .map-card,
-[data-theme="dark"][data-palette] .alpha button,
-[data-theme="dark"][data-palette] .search,
-[data-theme="dark"][data-palette] .select { background: var(--cream); }
+[data-theme="dark"][data-palette] .search { background: var(--cream); }
+[data-theme="dark"][data-palette] .select { background-color: var(--cream); }
 
 [data-theme="dark"][data-palette] .footer { background: var(--cream); }
 [data-theme="dark"][data-palette] .cart-panel { background: var(--cream); }
@@ -543,13 +541,11 @@
   color: var(--ink-soft);
 }
 
-[data-theme="dark"][data-palette] .alpha button[aria-pressed="true"],
 [data-theme="dark"][data-palette] .chip[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
 }
-[data-theme="dark"][data-palette] .alpha button:disabled { background: transparent; }
 
 [data-theme="dark"][data-palette] .btn-ink { background: var(--ink); color: var(--paper); }
 [data-theme="dark"][data-palette] .btn-ink:hover { background: var(--accent); color: var(--accent-ink); }
