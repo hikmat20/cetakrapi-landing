@@ -20,6 +20,7 @@ acuan saat dikonversi ke Laravel + Blade.
 | `checkout.html` | Checkout: data pemesan, pilihan kurir (JNE, J&T, SiCepat, AnterAja, kurir instan) atau ambil di toko, metode pembayaran, ringkasan biaya |
 | `pembayaran.html` | Instruksi pembayaran sesuai metode (transfer VA BCA, QRIS, e-wallet, bayar di toko), hitung mundur 24 jam, konfirmasi "sudah bayar" |
 | `lacak.html` | Pelacakan pesanan: tahap produksi, nomor resi, riwayat perjalanan paket atau info pengambilan di toko |
+| `riwayat.html` | Riwayat pesanan: semua pesanan yang pernah dibuat di perangkat ini, dengan status, total, dan tombol untuk membuka lagi pembayaran atau pelacakan |
 
 ## Fitur
 
@@ -54,6 +55,10 @@ acuan saat dikonversi ke Laravel + Blade.
   dicoba tanpa checkout dulu.
   > Status dan resi pada template ini adalah data contoh di `localStorage`; saat dipindah ke Laravel
   > halaman lacak membaca status dan resi asli dari database serta API kurir.
+- **Riwayat pesanan** — halaman `riwayat.html` menampilkan semua pesanan yang tersimpan di perangkat,
+  diurutkan dari yang terbaru, lengkap dengan ringkasan jumlah pesanan, pesanan berjalan, total
+  belanja, thumbnail produk, status, dan tombol "Bayar sekarang" (bila belum dibayar) atau
+  "Lacak pesanan". Tautannya ada di halaman lacak, pembayaran, dan footer.
 - **Galeri media di detail produk** — setiap produk bisa punya satu video dan beberapa foto. Video
   selalu ditampilkan lebih dulu dan diputar otomatis tanpa suara (mute, loop), lalu foto. Klik media
   mana pun untuk membuka popup ukuran besar; di dalam popup ada tombol sebelumnya/berikutnya,
@@ -72,10 +77,11 @@ kontak.html               Kontak
 checkout.html             Checkout pesanan (kirim / ambil di toko)
 pembayaran.html           Instruksi pembayaran per metode
 lacak.html                Pelacakan pesanan & pengiriman
+riwayat.html              Riwayat semua pesanan di perangkat ini
 styles.css                Gaya dasar + komponen bersama (nav, kartu, footer)
 pages.css                 Gaya khusus halaman produk/kategori/layanan/kontak/detail
 promo.css                 Gaya slider banner promo (dipakai beranda & halaman produk)
-pesanan.css               Gaya halaman checkout, pembayaran, dan lacak
+pesanan.css               Gaya halaman checkout, pembayaran, lacak, dan riwayat
 theme.css                 Mode gelap
 palette.css               Sistem 10 palet warna (token + penyesuaian komponen) dan gaya menunya
 fonts.css                 Sistem 10 pilihan font (--sans/--serif per pilihan)
@@ -83,7 +89,7 @@ script.js                 Menu mobile, nav sticky, tahun footer, mode gelap, pem
 produk-data.js            Data 15 produk + 6 kategori (dipakai katalog & detail)
 produk.js                 Logika katalog (cari/filter/sortir) dan halaman detail (galeri media, popup, spesifikasi)
 keranjang.js              Keranjang pesanan + tombol checkout / kirim daftar via WhatsApp
-pesanan.js                Alur pesanan: checkout, pembayaran, lacak (data contoh di localStorage)
+pesanan.js                Alur pesanan: checkout, pembayaran, lacak, riwayat (data di localStorage)
 slider.js                 Slider banner promo di beranda dan halaman produk
 assets/                   Foto contoh (AI-generated) untuk hero, kategori, dan tiap produk
 assets/video-*.mp4         Tiga video contoh produk (6 detik, 720×720, tanpa audio)
@@ -138,5 +144,7 @@ Struktur halaman ini dipetakan langsung ke Blade:
 - Pencarian/filter/sortir dipindah ke query string dan diolah di controller (atau komponen Livewire)
 - Mode gelap, palet warna, dan pilihan font tetap di sisi klien (`localStorage` + atribut pada `<html>`)
 - Alur pesanan menjadi `OrderController` + `Order`, `OrderItem`, `Shipment` (kurir, layanan, resi,
-  status), `Payment` (metode, status, bukti), lalu `checkout`, `pembayaran`, dan `lacak` Blade.
-  Status pengiriman bisa diperbarui admin atau ditarik dari webhook/API kurir.
+  status), `Payment` (metode, status, bukti), lalu `checkout`, `pembayaran`, `lacak`, dan `riwayat`
+  Blade. Halaman riwayat membaca pesanan milik pengguna yang login (bukan `localStorage`), dengan
+  paginasi bila jumlahnya banyak. Status pengiriman bisa diperbarui admin atau ditarik dari
+  webhook/API kurir.

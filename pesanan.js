@@ -61,7 +61,7 @@
     const daftar = bacaDaftar().filter(function (p) { return p.id !== pesanan.id; });
     daftar.unshift(pesanan);
     try {
-      localStorage.setItem(KUNCI_PESANAN, JSON.stringify(daftar.slice(0, 20)));
+      localStorage.setItem(KUNCI_PESANAN, JSON.stringify(daftar));
     } catch (e) { /* localStorage bisa diblokir */ }
   };
 
@@ -390,6 +390,7 @@
           '<p>Nomor pesanan <strong>' + esc(id || '-') + '</strong> tidak ada di perangkat ini. ' +
           'Kalau Anda baru menyelesaikan checkout, buka halaman checkout lagi.</p>' +
           '<div class="ord-aksi"><a class="btn btn-accent" href="checkout.html">Kembali ke checkout</a>' +
+          '<a class="btn btn-ghost" href="riwayat.html">Riwayat pesanan</a>' +
           '<a class="btn btn-ghost" href="lacak.html">Lacak pesanan</a></div>' +
         '</div>';
       return;
@@ -488,6 +489,7 @@
           '<h3>Butuh bantuan?</h3>' +
           '<p>Kirim bukti transfer atau tanya status ke admin. Sertakan nomor pesanan <strong>' + esc(pesanan.id) + '</strong>.</p>' +
           '<a href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Halo CetakRapi, saya mau tanya pesanan ' + pesanan.id) + '" target="_blank" rel="noopener">0812-3456-7890</a>' +
+          '<p class="ord-kecil"><a href="riwayat.html">Lihat riwayat pesanan</a></p>' +
         '</div>' +
       '</aside>';
 
@@ -720,10 +722,101 @@
       '</div>';
   };
 
+  /* =========================================================
+     HALAMAN RIWAYAT PESANAN
+     ========================================================= */
+
+  const kartuRiwayat = function (pesanan) {
+    const badge = statusBadge(pesanan);
+    const items = pesanan.items || [];
+    const jumlah = items.reduce(function (total, item) { return total + item.qty; }, 0);
+    const belumBayar = (pesanan.tahap || 0) === 0 && pesanan.status !== 'menunggu-verifikasi';
+    const kirim = pesanan.pengiriman || {};
+
+    const judul = items.slice(0, 2).map(function (item) { return item.nama; }).join(', ') +
+      (items.length > 2 ? ' +' + (items.length - 2) + ' produk lain' : '') || 'Pesanan cetak';
+
+    const metodeKirim = kirim.metode === 'ambil'
+      ? 'Ambil di toko' +
+        (pesanan.pengiriman ? ' · ' + esc(TOKO.nama) : '')
+      : [kirim.nama, kirim.layanan].filter(Boolean).join(' · ') + ' ke ' + esc(kirim.alamat || '-');
+
+    const gambar = items.slice(0, 4).map(function (item) {
+      return '<img src="' + esc(item.gambar) + '" alt="" width="44" height="44" loading="lazy">';
+    }).join('') + (items.length > 4 ? '<span class="ord-riw-lebih">+' + (items.length - 4) + '</span>' : '');
+
+    const aksi = belumBayar
+      ? '<a class="btn btn-accent" href="pembayaran.html?order=' + encodeURIComponent(pesanan.id) + '">Bayar sekarang</a>' +
+        '<a class="btn btn-ghost" href="lacak.html?order=' + encodeURIComponent(pesanan.id) + '">Lihat detail</a>'
+      : '<a class="btn btn-accent" href="lacak.html?order=' + encodeURIComponent(pesanan.id) + '">Lacak pesanan</a>' +
+        '<a class="btn btn-ghost" href="' + waLink(pesanan) + '" target="_blank" rel="noopener">Tanya admin</a>';
+
+    return '' +
+      '<li class="ord-riw-item">' +
+        '<div class="ord-riw-item-head">' +
+          '<div>' +
+            '<strong class="ord-riw-id">' + esc(pesanan.id) + '</strong>' +
+            '<span class="ord-riw-waktu">Dibuat ' + tanggal(pesanan.dibuat) + '</span>' +
+          '</div>' +
+          '<span class="ord-badge ' + badge.kelas + '">' + badge.teks + '</span>' +
+        '</div>' +
+        '<div class="ord-riw-item-body">' +
+          (gambar ? '<div class="ord-riw-thumbs">' + gambar + '</div>' : '') +
+          '<div class="ord-riw-info">' +
+            '<strong>' + esc(judul) + '</strong>' +
+            '<small>' + jumlah + ' item · ' + esc(pesanan.pelanggan ? pesanan.pelanggan.nama : '') + '</small>' +
+            '<small>' + metodeKirim + '</small>' +
+          '</div>' +
+          '<div class="ord-riw-total"><span>Total</span><strong>' + rupiah(pesanan.total || 0) + '</strong></div>' +
+        '</div>' +
+        '<div class="ord-riw-aksi">' + aksi + '</div>' +
+      '</li>';
+  };
+
+  const initRiwayat = function () {
+    const isi = document.getElementById('riwayatIsi');
+    const ringkas = document.getElementById('riwayatRingkas');
+    if (!isi) return;
+
+    const semua = bacaDaftar().slice().sort(function (a, b) {
+      return new Date(b.dibuat).getTime() - new Date(a.dibuat).getTime();
+    });
+
+    if (!semua.length) {
+      if (ringkas) ringkas.innerHTML = '';
+      isi.innerHTML =
+        '<div class="ord-panel ord-kosong">' +
+          '<h2>Belum ada pesanan di perangkat ini</h2>' +
+          '<p>Setiap pesanan yang dibuat lewat halaman checkout akan muncul di sini, lengkap dengan nomor, status, dan tombol untuk membukanya lagi.</p>' +
+          '<div class="ord-aksi"><a class="btn btn-accent" href="produk.html">Lihat produk</a>' +
+          '<a class="btn btn-ghost" href="lacak.html?order=' + encodeURIComponent(PESANAN_CONTOH.id) + '">Coba lacak contoh</a></div>' +
+        '</div>';
+      return;
+    }
+
+    const berjalan = semua.filter(function (p) { return (p.tahap || 0) < 4; });
+    const total = semua.reduce(function (jumlah, p) { return jumlah + (p.total || 0); }, 0);
+
+    if (ringkas) {
+      ringkas.innerHTML =
+        '<div class="ord-riw-stat"><span>Total pesanan</span><strong>' + semua.length + '</strong><small>tersimpan di perangkat ini</small></div>' +
+        '<div class="ord-riw-stat"><span>Sedang berjalan</span><strong>' + berjalan.length + '</strong><small>belum selesai</small></div>' +
+        '<div class="ord-riw-stat"><span>Total belanja</span><strong>' + rupiah(total) + '</strong><small>semua pesanan</small></div>';
+    }
+
+    isi.innerHTML =
+      '<div class="ord-riw-head">' +
+        '<h2>' + semua.length + ' pesanan</h2>' +
+        '<p class="ord-kecil">Diurutkan dari yang terbaru. Data tersimpan di browser perangkat ini, jadi tetap ada selama data situs tidak dihapus.</p>' +
+      '</div>' +
+      '<ul class="ord-riw-list">' + semua.map(kartuRiwayat).join('') + '</ul>';
+  };
+
   /* ---------- mulai ---------- */
 
   const halaman = document.body.getAttribute('data-pesanan');
   if (halaman === 'checkout') initCheckout();
   if (halaman === 'pembayaran') initPembayaran();
   if (halaman === 'lacak') initLacak();
+  if (halaman === 'riwayat') initRiwayat();
 })();
