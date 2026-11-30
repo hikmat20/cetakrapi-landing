@@ -39,6 +39,8 @@ acuan saat dikonversi ke Laravel + Blade.
 - **Katalog interaktif** — pencarian, filter kategori (bisa lebih dari satu), dan sortir harga.
   Semua filter aktif disimpan di URL sehingga tautannya bisa dibagikan, misalnya
   `produk.html?kategori=banner,stiker&q=banner&sort=harga-naik`.
+- **Produk terbaru di beranda** — tiga produk yang ditandai `baru: true` di `produk-data.js`
+  tampil otomatis di bagian "Produk terbaru", lengkap dengan foto, harga, dan tautan detail.
 - **Keranjang sederhana** — tambah beberapa produk dari katalog atau halaman detail, atur jumlah,
   lalu lanjut ke checkout atau kirim daftar pesanan lewat WhatsApp. Disimpan di `localStorage`.
 - **Alur pesanan lengkap** — keranjang → checkout → pembayaran → lacak, dengan nomor pesanan otomatis

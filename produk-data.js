@@ -459,6 +459,7 @@ window.PRODUK = [
   },
   {
     id: 'kartu-nama-spot-uv',
+    baru: true,
     nama: 'Kartu Nama Spot UV',
     kategori: 'kartu-nama',
     harga: 135000,
@@ -486,6 +487,7 @@ window.PRODUK = [
   },
   {
     id: 'menu-lipat-a4',
+    baru: true,
     nama: 'Menu Restoran Lipat A4',
     kategori: 'brosur',
     harga: 12000,
@@ -513,6 +515,7 @@ window.PRODUK = [
   },
   {
     id: 'stiker-hologram',
+    baru: true,
     nama: 'Stiker Hologram Premium',
     kategori: 'stiker',
     harga: 65000,
@@ -540,6 +543,7 @@ window.PRODUK = [
   },
   {
     id: 'rigid-box',
+    baru: true,
     nama: 'Rigid Box Premium',
     kategori: 'kemasan',
     harga: 28000,
@@ -567,6 +571,7 @@ window.PRODUK = [
   },
   {
     id: 'x-banner',
+    baru: true,
     nama: 'X-Banner 60 × 160',
     kategori: 'banner',
     harga: 175000,
@@ -594,6 +599,7 @@ window.PRODUK = [
   },
   {
     id: 'name-tag-acara',
+    baru: true,
     nama: 'Name Tag & ID Card Acara',
     kategori: 'undangan',
     harga: 12500,

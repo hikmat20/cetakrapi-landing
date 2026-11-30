@@ -519,7 +519,22 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .section { padding: 96px 0; }
 .section-tight { padding: 78px 0; }
 
-.section-head { max-width: 640px; margin-bottom: 44px; }
+.section-head {
+  max-width: 640px;
+  margin-bottom: 44px;
+}
+
+/* Judul bagian dengan tombol di kanan, dipakai "Produk terbaru" di beranda. */
+.section-head.produk-terbaru-head {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+  flex-wrap: wrap;
+}
+.produk-terbaru-head > div { max-width: 640px; }
+.produk-terbaru-head .btn { flex: none; }
 .section-head h2 {
   font-size: clamp(1.9rem, 3.4vw, 2.75rem);
   margin-bottom: 14px;
