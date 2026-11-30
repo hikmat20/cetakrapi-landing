@@ -519,6 +519,12 @@
 .ord-items-kecil img { width: 40px; height: 40px; }
 .ord-items-kecil .ord-item-info strong { font-size: 12px; }
 .ord-detail-kirim .ord-biaya { padding: 4px 0; }
+/* Baris biaya tetap sejajar kiri-kanan, tidak ikut gaya grid label/nilai detail pengiriman. */
+.ord-detail-kirim > .ord-biaya {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
 
 /* ---------- riwayat pesanan ---------- */
 
