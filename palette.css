@@ -477,6 +477,8 @@
   background: linear-gradient(to top, color-mix(in srgb, var(--deep) 86%, transparent), transparent);
 }
 [data-palette] .pcard-badge { background: color-mix(in srgb, var(--ink) 90%, transparent); }
+/* Badge "Baru" tetap biru di semua palet supaya penandanya menonjol. */
+[data-palette] .pcard-badge.is-baru { background: #1f5ae0; color: #fff; }
 [data-palette] .zoom-hint { background: color-mix(in srgb, var(--ink) 85%, transparent); }
 [data-palette] .zoom-thumbs button[aria-pressed="true"] { border-color: var(--accent); }
 

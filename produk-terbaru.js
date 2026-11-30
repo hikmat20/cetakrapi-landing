@@ -33,7 +33,7 @@
       '<article class="pcard">' +
         '<a class="pcard-media" href="' + url + '" aria-label="Lihat detail ' + p.nama + '">' +
           '<img src="' + p.gambar + '" alt="' + p.alt + '" loading="lazy" width="1184" height="880">' +
-          (p.badge ? '<span class="pcard-badge">' + p.badge + '</span>' : '') +
+          (p.badge ? '<span class="pcard-badge' + (p.baru ? ' is-baru' : '') + '">' + p.badge + '</span>' : '') +
         '</a>' +
         '<div class="pcard-body">' +
           '<span class="pcard-cat">' + kategoriNama(p.kategori) + '</span>' +
